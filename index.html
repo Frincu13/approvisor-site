@@ -3,14 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="canonical" href="https://approvisor.com/" />
-  <title>Approvisor | Comenzi, facturi și stoc pentru lanțuri HoReCa</title>
-  <meta name="description" content="Platformă de aprovizionare pentru lanțuri HoReCa: comenzi, validare facturi, stoc și food cost într-un singur sistem." />
+    <title>Approvisor | Comenzi, facturi și costuri pentru lanțuri HoReCa</title>
+  <meta name="description" content="Approvisor pentru lanțuri HoReCa: managerii comandă în câteva minute, fiecare factură este verificată cu prețul negociat, iar costurile se văd pe fiecare locație." />
   <meta name="theme-color" content="#F4F6FA" />
   <link rel="apple-touch-icon" href="favicon.png" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Approvisor | Comenzi, facturi și stoc pentru lanțuri HoReCa" />
-  <meta property="og:description" content="Comenzi, facturi și stocuri într-un singur sistem. Folosit într-un lanț HoReCa cu 10 locații, 3.400+ comenzi și 9.000+ facturi." />
+  <meta property="og:title" content="Approvisor | Comenzi, facturi și costuri pentru lanțuri HoReCa" />
+  <meta property="og:description" content="Comparați prețurile instant, verificați facturile în secunde, calculați food cost-ul automat. Pentru lanțuri HoReCa." />
   <meta property="og:url" content="https://approvisor.com/" />
   <meta property="og:image" content="https://approvisor.com/img/hero-app.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -152,6 +151,62 @@
     .fstep-num { font-size: 12px; font-weight: 700; letter-spacing: 2px; color: var(--red); margin-bottom: 8px; }
     .fstep-name { font-size: 22px; font-weight: 700; margin-bottom: 8px; color: var(--tx); }
     .fstep-desc { font-size: 14px; color: var(--tx2); line-height: 1.65; max-width: 460px; }
+    .mods { position: relative; padding: clamp(40px, 7vh, 80px) 0 clamp(60px, 10vh, 110px); }
+    .mods-head { padding: clamp(72px, 11vh, 130px) 0 40px; }
+    .fx { background: var(--navy); border-radius: 28px; padding: clamp(40px, 5.5vw, 72px) clamp(20px, 4.5vw, 64px) clamp(40px, 5vw, 64px); position: relative; overflow: hidden; color: #fff; }
+    .fx::before { content: ''; position: absolute; right: -10%; top: -30%; width: 60%; height: 90%; background: radial-gradient(circle, rgba(196,43,43,0.28) 0%, rgba(196,43,43,0) 65%); filter: blur(40px); pointer-events: none; }
+    .fx > * { position: relative; }
+    .fx-head .sec-label { color: #EA8A8A; }
+    .fx-head .sec-label::before { background: #EA8A8A; }
+    .fx-head h2 { color: #fff; margin-bottom: 30px; }
+    .modx-list { display: inline-flex; gap: 4px; padding: 5px; border-radius: 100px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+    .modx-list::-webkit-scrollbar { display: none; }
+    .modx-item { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 9px; padding: 11px 18px; border: 0; border-radius: 100px; background: transparent; color: rgba(255,255,255,0.7); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background .25s, color .25s; }
+    .modx-item svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .modx-item:hover { color: #fff; background: rgba(255,255,255,0.06); }
+    .modx-item.active { background: #fff; color: var(--navy); }
+    .modx-item.active svg { color: var(--red); }
+    .modx-item:focus-visible { outline: 2px solid #EA8A8A; outline-offset: 2px; }
+    .modx-panel { display: grid; margin-top: 40px; }
+    .modx-pane, .modx-pane[hidden] { grid-area: 1 / 1; display: block; visibility: hidden; }
+    .modx-pane.active { visibility: visible; }
+    .mod-head { display: flex; align-items: baseline; gap: 10px 18px; flex-wrap: wrap; margin-bottom: 26px; }
+    .mod-name { font-size: clamp(26px, 2.6vw, 34px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: #fff; }
+    .mod-lead { font-size: 16px; color: rgba(255,255,255,0.6); }
+    .feat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .feat { background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.09); border-radius: 18px; padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 6px; transition: background .25s, border-color .25s; }
+    .feat:hover { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.16); }
+    .fi { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: rgba(226,73,73,0.16); color: #F29A9A; margin-bottom: 12px; }
+    .fi svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .feat b { font-size: 16.5px; font-weight: 700; line-height: 1.3; color: #fff; }
+    .feat .fd { font-size: 14.5px; line-height: 1.55; color: rgba(255,255,255,0.66); }
+    @media (max-width: 1060px) { .feat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 760px) {
+      .fx { border-radius: 22px; }
+      .modx-list { display: flex; margin: 0 calc(clamp(20px, 4.5vw, 64px) * -1); padding: 5px clamp(20px, 4.5vw, 64px); border-radius: 0; border-left: 0; border-right: 0; background: transparent; border: 0; gap: 8px; }
+      .modx-item { border: 1px solid rgba(255,255,255,0.16); padding: 10px 15px; font-size: 14.5px; }
+      .modx-item.active { border-color: #fff; }
+      .modx-panel { margin-top: 28px; }
+      .modx-pane[hidden] { display: none; }
+      .feat-grid { grid-template-columns: 1fr; gap: 10px; }
+      .feat { padding: 18px 18px 20px; display: grid; grid-template-columns: 42px 1fr; column-gap: 14px; row-gap: 3px; }
+      .fi { grid-row: 1 / 3; margin-bottom: 0; }
+    }
+    .sec-note { margin-top: 10px; font-size: 13px; color: var(--tx3); }
+    .tl { padding-left: 44px; }
+    .tl-step { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 4vw, 56px); align-items: start; padding: 40px 0; }
+    .tl-step::before { top: 44px; }
+    .tl-step .fstep-name { font-size: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 18px; }
+    .tl-row { padding: 12px 0; border-top: 1px solid var(--line); }
+    .tl-k { display: block; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 4px; }
+    .tl-row p { font-size: 15px; line-height: 1.6; }
+    .tl-now .tl-k { color: var(--tx3); } .tl-now p { color: var(--tx2); }
+    .tl-new .tl-k { color: var(--red); } .tl-new p { color: var(--tx); font-weight: 600; }
+    .tl-shot { margin: 0; }
+    .tl-shot .frame { border-radius: 16px; overflow: hidden; }
+    .tl-shot img { display: block; width: 100%; height: auto; }
+    @media (max-width: 900px) { .tl { padding-left: 34px; } .tl-step { grid-template-columns: 1fr; gap: 20px; padding: 30px 0; } .tl-step::before { left: -30px; top: 40px; } .tl-step .fstep-name { font-size: 23px; } }
+    @media (max-width: 760px) { .tl-shot .frame.frame-plain { border: 1px solid var(--line); box-shadow: 0 8px 22px rgba(13,27,42,0.10); } }
 
     /* STATS */
     .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
@@ -161,60 +216,10 @@
     .stat-lbl { font-size: 13px; color: var(--tx2); margin-top: 12px; line-height: 1.5; }
 
     /* MODULE explorer */
-    .mods { position: relative; padding-bottom: clamp(60px, 10vh, 110px); }
-    .mods-head { padding: clamp(72px, 11vh, 130px) 0 40px; }
-    .modx { display: grid; grid-template-columns: 366px 1fr; background: var(--card); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; box-shadow: 0 12px 40px rgba(13,27,42,0.07); }
-    .modx-list { display: flex; flex-direction: column; border-right: 1px solid var(--line); background: #FBFCFE; }
-    .modx-item { position: relative; display: flex; align-items: center; gap: 16px; flex: 1; padding: 21px 22px; background: transparent; border: none; border-bottom: 1px solid var(--line); cursor: pointer; text-align: left; font-family: inherit; color: var(--tx2); transition: background .25s, color .25s; }
-    .modx-item:last-child { border-bottom: none; }
-    .modx-item::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--red); transform: scaleY(0); transition: transform .25s; }
-    .modx-item:hover { background: #F3F6FB; color: var(--tx); }
-    .modx-item.active { background: #fff; color: var(--tx); }
-    .modx-item.active::before { transform: scaleY(1); }
-    .modx-item:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
-    .modx-num { font-family: var(--f-display); font-size: 13px; font-weight: 700; color: var(--tx3); transition: color .25s; flex-shrink: 0; }
-    .modx-item.active .modx-num { color: var(--red); }
-    .modx-name { display: flex; flex-direction: column; gap: 3px; font-size: 16px; font-weight: 700; min-width: 0; color: var(--tx); }
-    .modx-name i { font-style: normal; font-size: 12px; font-weight: 400; color: var(--tx3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .modx-ar { margin-left: auto; color: var(--red); opacity: 0; transform: translateX(-6px); transition: opacity .25s, transform .25s; flex-shrink: 0; }
-    .modx-item.active .modx-ar { opacity: 1; transform: none; }
-    .modx-panel { padding: 42px 40px; min-height: 420px; display: flex; align-items: center; }
-    .modx-pane { display: none; width: 100%; }
-    .modx-pane.active { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; }
-    .mod-name { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 12px; color: var(--tx); }
-    .mod-desc { font-size: 14.5px; color: var(--tx2); line-height: 1.7; }
-    .mod-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-    .mod-tag { font-size: 11px; font-weight: 600; padding: 6px 12px; border-radius: 100px; background: #F0F3F8; color: var(--tx2); border: 1px solid var(--line); }
-    .mod-visual { background: #FBFCFE; border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
-    .mv-label { font-size: 10.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--tx3); margin-bottom: 4px; }
-    .price-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 10px 13px; font-size: 12px; }
-    .price-row .nm { color: var(--tx2); flex: 1; min-width: 0; }
-    .price-row .qty { color: var(--red); font-weight: 700; flex-shrink: 0; }
     .price-ok { color: var(--tx); font-weight: 700; font-variant-numeric: tabular-nums; }
     .price-warn { color: var(--red); font-weight: 700; font-variant-numeric: tabular-nums; }
-    .badge-ok { font-size: 10px; background: #E7F1E9; color: #3E7A46; padding: 3px 9px; border-radius: 100px; font-weight: 700; white-space: nowrap; }
-    .badge-warn { font-size: 10px; background: rgba(196,43,43,0.1); color: var(--red); padding: 3px 9px; border-radius: 100px; font-weight: 700; white-space: nowrap; }
-    .mv-big { font-size: 34px; font-weight: 800; line-height: 1; letter-spacing: -1px; font-variant-numeric: tabular-nums; color: var(--tx); }
-    .mv-big small { font-size: 14px; font-weight: 700; color: var(--tx3); margin-left: 4px; }
-    .mv-barline { display: flex; align-items: center; gap: 12px; font-size: 12px; }
-    .mv-barline .nm { color: var(--tx2); width: 64px; flex-shrink: 0; }
-    .mv-bar { flex: 1; height: 7px; border-radius: 100px; background: #E9EDF4; overflow: hidden; }
-    .mv-bar > i { display: block; height: 100%; border-radius: 100px; background: var(--red); }
-    .mv-pct { font-weight: 700; width: 38px; text-align: right; flex-shrink: 0; font-variant-numeric: tabular-nums; color: var(--tx); }
 
     /* SCREENSHOTS carousel */
-    .shots-carousel { position: relative; }
-    .shots-track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 4px 2px; }
-    .shots-track::-webkit-scrollbar { display: none; }
-    .shot { flex: 0 0 calc((100% - 40px) / 3); scroll-snap-align: start; margin: 0; perspective: 900px; }
-    .car-btn { position: absolute; top: 40%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--tx); font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 4; box-shadow: 0 8px 24px rgba(13,27,42,0.10); transition: border-color .25s, transform .15s; }
-    .car-btn:hover { border-color: rgba(196,43,43,0.5); }
-    .car-btn:active { transform: translateY(-50%) scale(.93); }
-    .car-btn.prev { left: -16px; } .car-btn.next { right: -16px; }
-    .shot .frame { transition: transform .4s cubic-bezier(.16,1,.3,1), box-shadow .4s; }
-    .shot:hover .frame { box-shadow: 0 30px 64px rgba(13,27,42,0.16); }
-    .shot figcaption { margin-top: 15px; font-size: 15px; font-weight: 700; text-align: center; color: var(--tx); }
-    .shot figcaption span { display: block; font-size: 12.5px; font-weight: 500; color: var(--tx3); margin-top: 3px; }
 
     /* card spotlight */
     .spot { position: relative; }
@@ -266,6 +271,35 @@
     .cta-card p { font-size: 17px; color: rgba(255,255,255,0.72); max-width: 520px; margin: 0 auto 40px; line-height: 1.65; }
     .cta-card .btn-ghost { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.18); }
     .cta-card .btn-ghost:hover { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.32); }
+    .demo-form { max-width: 560px; margin: 0 auto; text-align: left; }
+    .df-hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+    .df-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+    .df-f { display: flex; flex-direction: column; gap: 6px; }
+    .df-f > span { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.82); }
+    .df-f em { font-style: normal; font-weight: 500; color: rgba(255,255,255,0.5); }
+    .df-wide { grid-column: 1 / -1; }
+    .df-loc { border: 0; padding: 0; margin: 0; min-width: 0; }
+    .df-loc legend { padding: 0; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.82); }
+    .df-opts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .df-opts label { position: relative; cursor: pointer; }
+    .df-opts input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .df-opts span { display: block; text-align: center; padding: 12px 6px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.85); font-size: 15px; font-weight: 600; white-space: nowrap; transition: background .2s, border-color .2s, color .2s; }
+    .df-opts label:hover span { background: rgba(255,255,255,0.12); }
+    .df-opts input:checked + span { background: #fff; border-color: #fff; color: var(--navy); }
+    .df-opts input:focus-visible + span { outline: 2px solid #EA8A8A; outline-offset: 2px; }
+    .df-f input:not([type=radio]) { width: 100%; font: inherit; font-size: 16px; color: #fff; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 12px 14px; outline: none; transition: border-color .2s, background .2s; -webkit-appearance: none; appearance: none; }
+    .df-f input:not([type=radio]):focus { border-color: #EA8A8A; background: rgba(255,255,255,0.11); }
+    .df-f.bad input:not([type=radio]), .df-loc.bad .df-opts span { border-color: #F07A7A; }
+    .df-err { min-height: 22px; margin: 12px 0 0 !important; font-size: 14px !important; color: #F5A3A3 !important; max-width: none !important; text-align: left; }
+    .df-btn { width: 100%; justify-content: center; border: 0; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .df-btn[disabled] { opacity: .7; cursor: default; transform: none; }
+    .df-legal { margin: 14px 0 0 !important; font-size: 13px !important; color: rgba(255,255,255,0.5) !important; max-width: none !important; text-align: center; }
+    .df-ok { max-width: 560px; margin: 0 auto; padding: 28px 24px; border: 1px solid rgba(255,255,255,0.18); border-radius: 18px; background: rgba(255,255,255,0.06); display: flex; flex-direction: column; gap: 6px; outline: none; }
+    .df-ok[hidden], .demo-form[hidden] { display: none; }
+    .df-ok b { font-family: var(--f-display); font-size: 22px; color: #fff; }
+    .df-ok span { font-size: 16px; color: rgba(255,255,255,0.72); }
+    @media (max-width: 560px) { .df-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 420px) { .df-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .cta-notes { margin-top: 28px; font-size: 13px; color: rgba(255,255,255,0.55); display: flex; gap: 8px 22px; justify-content: center; flex-wrap: wrap; }
     .cta-notes span { display: inline-flex; align-items: center; gap: 8px; }
     .cta-notes span::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--red-soft); }
@@ -308,20 +342,7 @@
       .flow-sticky { position: static; }
       .stats { grid-template-columns: 1fr 1fr; gap: 12px; }
       .stat { padding: 30px 16px; }
-      .modx { display: block; background: transparent; border: none; border-radius: 0; overflow: visible; box-shadow: none; }
-      .modx-list { flex-direction: row; overflow-x: auto; scrollbar-width: none; border-right: none; gap: 8px; margin: 0 calc(var(--pad) * -1) 14px; padding: 0 var(--pad) 4px; background: transparent; }
-      .modx-list::-webkit-scrollbar { display: none; }
-      .modx-item { flex: 0 0 auto; border: 1px solid var(--line); border-radius: 100px; padding: 10px 16px; background: #fff; }
-      .modx-item.active { background: rgba(196,43,43,0.1); border-color: rgba(196,43,43,0.45); }
-      .modx-item::before { display: none; }
-      .modx-num, .modx-name i, .modx-ar { display: none; }
-      .modx-name { font-size: 13.5px; }
-      .modx-panel { padding: 26px 22px; min-height: 0; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 8px 30px rgba(13,27,42,0.06); }
-      .modx-pane.active { display: flex; flex-direction: column; gap: 22px; }
-      .shots-track { gap: 14px; margin: 0 calc(var(--pad) * -1); padding: 2px var(--pad) 12px; }
-      .shot { flex: 0 0 86%; scroll-snap-align: center; }
-      .car-btn { display: none; }
-      .quotes { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 14px; margin: 0 calc(var(--pad) * -1); padding: 2px var(--pad) 12px; }
+        .quotes { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 14px; margin: 0 calc(var(--pad) * -1); padding: 2px var(--pad) 12px; }
       .quotes::-webkit-scrollbar { display: none; }
       .quote { flex: 0 0 85%; scroll-snap-align: center; }
       .faq summary { padding: 18px 20px; font-size: 15px; }
@@ -337,6 +358,270 @@
       .app-card { width: 60%; left: 8px; bottom: -20px; }
       .micro-card { width: 172px; right: 8px; padding: 12px; }
     }
+
+    /* ---- propunere: secțiuni noi ---- */
+    .hero-for { margin-bottom: 20px; }
+    .fstep-num { white-space: nowrap; }
+
+    .formula { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1.15fr; align-items: stretch; gap: 14px; }
+    .f-box { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px 22px; box-shadow: 0 2px 20px rgba(13,27,42,0.04); display: flex; flex-direction: column; gap: 8px; }
+    .f-box b { font-family: var(--f-display); font-size: 19px; line-height: 1.25; color: var(--tx); }
+    .f-box span { font-size: 13.5px; color: var(--tx2); line-height: 1.55; }
+    .f-box.f-res { background: var(--navy); border-color: var(--navy); }
+    .f-box.f-res b { color: #fff; }
+    .f-box.f-res span { color: rgba(255,255,255,0.72); }
+    .f-op { align-self: center; font-family: var(--f-display); font-size: 28px; font-weight: 800; color: var(--red); }
+    .f-note { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .f-note p { font-size: 14.5px; color: var(--tx2); line-height: 1.65; background: var(--card2); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+    .f-note b { color: var(--tx); }
+
+    .case { margin-top: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 28px 30px; display: grid; grid-template-columns: 1.1fr 2fr; gap: 28px; align-items: center; box-shadow: 0 2px 20px rgba(13,27,42,0.04); }
+    .case h3 { font-family: var(--f-display); font-size: 22px; line-height: 1.2; color: var(--tx); }
+    .case-sub { font-size: 14px; color: var(--tx2); margin-top: 8px; line-height: 1.6; }
+    .case-rows { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .case-rows div { border-left: 2px solid var(--line); padding-left: 14px; }
+    .case-rows small { display: block; font-size: 12.5px; color: var(--tx3); margin-bottom: 4px; }
+    .case-rows strong { font-family: var(--f-display); font-size: 20px; color: var(--tx); }
+    .todo { display: inline-block; font-family: var(--f-body); font-size: 13px !important; font-weight: 700; color: #8A5A00 !important; background: #FFF4D6; border: 1px dashed #D9A400; border-radius: 8px; padding: 3px 8px; }
+
+    .role-grid .prob-card { padding: 30px 28px 28px; }
+    .role-grid .prob-title { font-size: 18px; }
+    .role-grid .prob-desc { margin-bottom: 20px; }
+
+    .fit { display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; }
+    .fit-card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 30px 30px 26px; box-shadow: 0 2px 20px rgba(13,27,42,0.04); }
+    .fit-card h3 { font-family: var(--f-display); font-size: 20px; margin-bottom: 16px; color: var(--tx); }
+    .fit-card ul { list-style: none; display: flex; flex-direction: column; gap: 13px; }
+    .fit-card li { display: flex; gap: 12px; font-size: 15px; color: var(--tx2); line-height: 1.55; }
+    .fit-card li::before { content: ''; flex: 0 0 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: var(--red); }
+    .fit-card.fit-no { background: var(--card2); }
+    .fit-card.fit-no li::before { background: #A9B2C0; }
+
+
+    .pilot-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: ps; }
+    .ps { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 26px 24px; box-shadow: 0 2px 20px rgba(13,27,42,0.04); }
+    .ps::before { counter-increment: ps; content: counter(ps); display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: rgba(196,43,43,0.1); color: var(--red); font-family: var(--f-display); font-weight: 800; margin-bottom: 16px; }
+    .ps b { display: block; font-family: var(--f-display); font-size: 18px; color: var(--tx); margin-bottom: 8px; line-height: 1.25; }
+    .ps p { font-size: 14px; color: var(--tx2); line-height: 1.6; }
+    .pilot-meta { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .pilot-meta p { font-size: 14.5px; color: var(--tx2); line-height: 1.6; background: var(--card2); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+    .pilot-meta b { color: var(--tx); }
+
+    @media (max-width: 1100px) {
+      .formula { grid-template-columns: 1fr; }
+      .f-op { justify-self: center; font-size: 24px; line-height: 1; }
+      .pilot-steps { grid-template-columns: 1fr 1fr; }
+      .case { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .f-note, .pilot-meta, .fit { grid-template-columns: 1fr; }
+      .pilot-steps { grid-template-columns: 1fr; }
+      .case-rows { grid-template-columns: 1fr; }
+    }
+
+    .price-head { max-width: none; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .price-head > div:first-child { max-width: 720px; }
+    .bill-toggle { display: inline-flex; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px; margin-bottom: 6px; }
+    .bill-toggle button { font: 600 14px var(--f-body); border: 0; background: transparent; color: var(--tx2); padding: 10px 18px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+    .bill-toggle button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+    .bill-toggle .save { color: var(--red); font-weight: 700; margin-left: 4px; }
+    .bill-toggle button[aria-pressed="true"] .save { color: #FF9A9A; }
+    .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+    .plan { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 30px 28px 26px; box-shadow: 0 2px 20px rgba(13,27,42,0.04); display: flex; flex-direction: column; }
+    .plan-rec { border: 2px solid var(--red); box-shadow: 0 18px 44px rgba(13,27,42,0.10); }
+    .plan-badge { position: absolute; top: -13px; left: 26px; background: var(--red); color: #fff; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; }
+    .plan-name { font-family: var(--f-display); font-size: 22px; font-weight: 800; color: var(--tx); }
+    .plan-for { font-size: 14px; color: var(--tx2); margin-top: 2px; }
+    .plan-price { font-family: var(--f-display); font-size: 44px; font-weight: 800; color: var(--tx); margin: 18px 0 18px; line-height: 1; font-variant-numeric: tabular-nums; }
+    .plan-price small { display: block; font-family: var(--f-body); font-size: 13px; font-weight: 500; color: var(--tx3); margin-top: 8px; }
+    .plan ul { list-style: none; display: flex; flex-direction: column; gap: 10px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .plan li { display: flex; gap: 10px; font-size: 14.5px; color: var(--tx2); line-height: 1.5; }
+    .plan li::before { content: ''; flex: 0 0 14px; height: 8px; margin-top: 5px; border-left: 2px solid var(--red); border-bottom: 2px solid var(--red); transform: rotate(-45deg) scale(0.8); }
+    .plan-note { margin-top: auto; padding-top: 16px; font-size: 13px; color: var(--tx3); }
+    .price-extra { margin-top: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .pe-box { background: var(--card2); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+    .pe-box b { display: block; color: var(--tx); font-size: 15px; margin-bottom: 6px; }
+    .pe-box p { font-size: 14px; color: var(--tx2); line-height: 1.6; }
+    .pe-box strong { color: var(--tx); }
+    .pe-total { background: var(--card); border-color: rgba(196,43,43,0.35); }
+    @media (max-width: 980px) { .plans, .price-extra { grid-template-columns: 1fr; } .plan-rec { order: -1; } }
+
+    .plan-founder { margin: -6px 0 18px; font-size: 13.5px; color: var(--tx2); background: rgba(196,43,43,0.06); border: 1px dashed rgba(196,43,43,0.45); border-radius: 10px; padding: 8px 12px; line-height: 1.45; }
+    .plan-founder b { color: var(--red); font-family: var(--f-display); font-size: 16px; }
+    .founder { margin-top: 18px; background: var(--navy); color: #fff; border-radius: 20px; padding: 30px 32px; display: grid; grid-template-columns: 1.1fr 1.4fr; gap: 32px; align-items: start; }
+    .founder-tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: #FF9A9A; margin-bottom: 10px; }
+    .founder h3 { font-family: var(--f-display); font-size: 24px; line-height: 1.2; color: #fff; margin-bottom: 10px; }
+    .founder-head p { font-size: 14.5px; color: rgba(255,255,255,0.75); line-height: 1.6; }
+    .founder-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .founder-cols b { display: block; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 10px; }
+    .founder-cols ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .founder-cols li { display: flex; gap: 10px; font-size: 14.5px; color: rgba(255,255,255,0.9); line-height: 1.5; }
+    .founder-cols li::before { content: ''; flex: 0 0 7px; height: 7px; margin-top: 8px; border-radius: 50%; background: #FF9A9A; }
+    @media (max-width: 980px) { .founder { grid-template-columns: 1fr; gap: 20px; padding: 26px 22px; } }
+    @media (max-width: 560px) { .founder-cols { grid-template-columns: 1fr; } }
+
+
+    /* App screenshots carry their own brand backdrop: no browser bar, no border. */
+    .frame.frame-plain { border: 0; background: none; border-radius: 16px; box-shadow: 0 22px 50px rgba(13,27,42,0.20); }
+
+    .hero-offer { display: grid; gap: 4px; max-width: 470px; padding: 16px 18px; border-radius: 16px; background: rgba(255,255,255,0.88); border: 1px solid rgba(196,43,43,0.28); box-shadow: 0 14px 34px rgba(13,27,42,0.12); color: var(--tx); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: transform .2s, box-shadow .2s, border-color .2s; }
+    .hero-offer:hover { transform: translateY(-2px); border-color: var(--red); box-shadow: 0 18px 40px rgba(13,27,42,0.16); }
+    .hero-offer-tag { font-size: 11.5px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--red); }
+    .hero-offer strong { font-family: var(--f-display); font-size: 18px; line-height: 1.3; }
+    .hero-offer-sub { font-size: 14px; color: var(--tx2); line-height: 1.5; }
+    .hero-offer-go { margin-top: 4px; font-size: 14.5px; font-weight: 700; color: var(--red); }
+    .hero-proof { margin-top: 14px; font-size: 13px; color: var(--tx2); }
+    .hero h1 { font-size: clamp(32px, 3.8vw, 58px); }
+    @media (max-width: 980px) { .hero-offer { max-width: 100%; } }
+
+    @media (max-width: 980px) { .hero-proof { display: inline-block; padding: 6px 10px; border-radius: 10px; background: rgba(255,255,255,0.88); color: var(--tx); } }
+
+    .fit-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; }
+    .fit-item { display: grid; gap: 4px; padding: 18px 20px 18px 50px; position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 2px 20px rgba(13,27,42,0.04); }
+    .fit-item::before { content: ""; position: absolute; left: 20px; top: 22px; width: 16px; height: 9px; border-left: 2.5px solid var(--red); border-bottom: 2.5px solid var(--red); transform: rotate(-45deg); }
+    .fit-item strong { font-size: 15.5px; line-height: 1.4; color: var(--tx); }
+    .fit-item span { font-size: 14px; line-height: 1.55; color: var(--tx2); }
+    @media (max-width: 760px) { .fit-list { grid-template-columns: 1fr; } }
+
+    .fitg-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .fitg { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 26px 24px 18px; box-shadow: 0 2px 20px rgba(13,27,42,0.04); }
+    .fitg-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .fitg h3 { font-family: var(--f-display); font-size: 20px; font-weight: 800; color: var(--tx); }
+    .fitg { padding-bottom: 26px; }
+    .fitg-head { align-items: flex-start; }
+    .fitg h3 { font-size: 19px; line-height: 1.3; padding-top: 8px; min-height: calc(2.6em + 8px); }
+    @media (max-width: 900px) { .fitg h3 { min-height: 0; } }
+    @media (max-width: 980px) { .fitg-grid { grid-template-columns: 1fr; } }
+
+    @media (min-width: 981px) { .hero-overlay { max-width: min(640px, 54%); } .hero-sub { max-width: 520px; } }
+
+    .fit-tag { justify-self: start; margin-top: 4px; font-style: normal; font-size: 11.5px; font-weight: 700; letter-spacing: .3px; color: var(--tx2); background: var(--card2); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; }
+    .cta-mail { margin-top: 14px; font-size: 14px; color: rgba(255,255,255,0.72); }
+    .cta-mail a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+    /* Very small phones: only the logo mark, so the button always fits. */
+    @media (max-width: 380px) {
+      .logo img { content: url("img/logo-mark.png"); width: 32px; height: 32px; }
+      .nav-burger, .nav-cta { flex-shrink: 0; }
+      .nav-inner { gap: 10px; }
+    }
+
+    /* Phones: columns may shrink below their content, and the numbers scale with the screen, so "3.400+" never leaves its card. */
+    @media (max-width: 600px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stat { padding: 26px 10px; } .stat-big { font-size: clamp(28px, 9vw, 42px); } }
+    @media (max-width: 380px) { .stat-lbl { font-size: 12.5px; } }
+
+    @media (max-width: 380px) { .hero h1 { font-size: 29px; } }
+
+    .hero-sub .sub-short { display: none; }
+    @media (max-width: 600px) { .hero-sub .sub-long { display: none; } .hero-sub .sub-short { display: inline; } }
+
+    .addon { margin-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 26px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--red); border-radius: 18px; box-shadow: 0 2px 20px rgba(13,27,42,0.04); }
+    .addon-tag { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--red); margin-bottom: 4px; }
+    .addon-main b { display: block; font-family: var(--f-display); font-size: 21px; color: var(--tx); margin-bottom: 4px; }
+    .addon-main p { font-size: 14.5px; color: var(--tx2); line-height: 1.55; max-width: 620px; }
+    .addon-price { flex: 0 0 auto; text-align: right; }
+    .addon-price strong { display: block; font-family: var(--f-display); font-size: 38px; font-weight: 800; color: var(--tx); line-height: 1; font-variant-numeric: tabular-nums; }
+    .addon-price small { display: block; font-size: 13px; color: var(--tx3); margin-top: 6px; }
+    @media (max-width: 720px) { .addon { flex-direction: column; align-items: flex-start; } .addon-price { text-align: left; } }
+
+    @media (min-width: 981px) { .hero h1 { font-size: clamp(34px, 3.4vw, 52px); } }
+
+    .hero-points { list-style: none; display: grid; gap: 12px; margin: 24px 0 26px; max-width: 520px; }
+    .hero-points li { display: flex; align-items: center; gap: 14px; font-size: clamp(15.5px, 1.2vw, 18px); line-height: 1.4; color: var(--tx2); }
+    .hero-points strong { color: var(--tx); font-weight: 700; }
+    .hp-ico { flex: 0 0 38px; width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: rgba(196,43,43,0.10); }
+    .hp-ico svg { width: 20px; height: 20px; fill: none; stroke: var(--red); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    @media (min-width: 981px) { .hero h1 { font-size: clamp(40px, 4.4vw, 66px); } }
+    @media (max-width: 600px) { .hero-points { gap: 10px; margin: 18px 0 20px; } .hp-ico { flex-basis: 32px; width: 32px; height: 32px; } .hp-ico svg { width: 17px; height: 17px; } }
+
+    .shot .frame { cursor: zoom-in; position: relative; }
+    .shot .frame::after { content: "⤢"; position: absolute; right: 12px; top: 12px; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: rgba(255,255,255,0.92); color: var(--tx); font-size: 18px; box-shadow: 0 6px 16px rgba(13,27,42,0.18); opacity: .9; transition: opacity .2s, transform .2s; pointer-events: none; }
+    .shot .frame:hover::after, .shot .frame:focus-visible::after { opacity: 1; transform: scale(1.06); }
+    .lb { position: fixed; inset: 0; z-index: 400; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 24px; background: rgba(9,14,22,0.9); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+    .lb[hidden] { display: none; }
+    .lb-fig { margin: 0; display: grid; place-items: center; gap: 14px; min-width: 0; height: 100%; align-content: center; }
+    .lb-fig img { max-width: min(100%, 1700px); max-height: calc(100vh - 120px); width: auto; height: auto; border-radius: 14px; box-shadow: 0 30px 80px rgba(0,0,0,0.5); }
+    .lb-fig figcaption { color: #fff; font-weight: 700; font-size: 16px; text-align: center; }
+    .lb-fig figcaption span { display: block; color: rgba(255,255,255,0.7); font-weight: 500; font-size: 13.5px; margin-top: 2px; }
+    .lb-close { position: absolute; top: 16px; right: 18px; width: 46px; height: 46px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.14); color: #fff; font-size: 28px; line-height: 1; cursor: pointer; }
+    .lb-nav { width: 52px; height: 52px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.14); color: #fff; font-size: 22px; cursor: pointer; }
+    .lb-close:hover, .lb-nav:hover { background: rgba(255,255,255,0.26); }
+    @media (max-width: 760px) {
+      .lb { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; padding: 60px 10px 18px; }
+      .lb-fig { grid-column: 1 / -1; grid-row: 1; }
+      .lb-fig img { max-height: calc(100vh - 190px); border-radius: 10px; }
+      .lb-prev { grid-column: 1; grid-row: 2; justify-self: end; margin-right: 8px; }
+      .lb-next { grid-column: 2; grid-row: 2; justify-self: start; margin-left: 8px; }
+    }
+
+    .lb-fig img { cursor: zoom-in; }
+    .lb-fig.zoomed { overflow: auto; place-items: start; align-content: start; -webkit-overflow-scrolling: touch; }
+    .lb-fig.zoomed img { max-width: none; max-height: none; width: 1600px; cursor: zoom-out; }
+    .lb-fig.zoomed figcaption { display: none; }
+    @media (max-width: 760px) { .lb-fig.zoomed img { width: 1000px; } }
+
+    .price-more { margin-top: 22px; text-align: center; }
+
+
+    .faq-a a { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
+
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    @media (max-width: 720px) {
+    }
+
+    @media (max-width: 380px) {
+    }
+
+    .hero h1.hero-3 { display: grid; gap: .28em; font-size: clamp(30px, 2.75vw, 44px); line-height: 1.08; letter-spacing: -0.02em; }
+    .hero-3 .h3l { display: flex; align-items: center; gap: .45em; white-space: nowrap; }
+    .hero-3 .hp-ico { flex: 0 0 1.15em; width: 1.15em; height: 1.15em; border-radius: .3em; }
+    .hero-3 .hp-ico svg { width: .6em; height: .6em; }
+    .hero-3 em { font-style: normal; color: var(--red); }
+    .hero-sub3 { margin: 22px 0 26px; max-width: 470px; font-size: clamp(15px, 1.1vw, 17px); line-height: 1.55; color: var(--tx2); }
+    .hero-act { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .hero-act-note { font-size: 13px; line-height: 1.45; color: var(--tx2); }
+    @media (max-width: 980px) {
+      .hero h1.hero-3 { font-size: clamp(24px, 6.4vw, 40px); }
+      .hero-sub3 { margin: 16px 0 18px; }
+      .hero-act-note { display: inline-block; padding: 6px 10px; border-radius: 10px; background: rgba(255,255,255,0.88); }
+    }
+    @media (max-width: 380px) { .hero h1.hero-3 { font-size: 21.5px; } .hero-act { gap: 10px; } }
+
+    @media (min-width: 981px) { .hero-overlay:has(.hero-3) { max-width: min(720px, 54%); } }
+    @media (max-width: 980px) {
+      .hero h1.hero-3 { font-size: clamp(25px, 7vw, 40px); gap: .45em; }
+      .hero-3 .h3l { white-space: normal; align-items: flex-start; }
+      .hero-3 .hp-ico { margin-top: .02em; }
+    }
+    @media (max-width: 380px) { .hero h1.hero-3 { font-size: 24px; } }
+
+    .hero-proof-top { margin: 18px 0 24px; }
+    .hero-gift { margin-top: 14px; font-size: 13.5px; color: var(--tx2); max-width: 470px; }
+    .hero-gift::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--red); margin-right: 8px; vertical-align: 1px; }
+    @media (max-width: 980px) { .hero-proof-top { margin: 14px 0 18px; } .hero-gift { display: inline-block; padding: 6px 10px; border-radius: 10px; background: rgba(255,255,255,0.88); color: var(--tx); } }
+    @media (max-width: 380px) { .hero-act .btn-main, .hero-act .btn-ghost { padding: 13px 18px; font-size: 14px; } }
+
+    @media (max-width: 600px) { .hero-act { gap: 10px; } .hero-act .btn-main, .hero-act .btn-ghost { padding: 13px 17px; font-size: 14px; } }
+
+    .hero-kicker { font-size: clamp(13px, 1vw, 15px); letter-spacing: 2px; margin-bottom: 26px; }
+    @media (min-width: 981px) {
+      .hero-overlay:has(.hero-3) { top: 52%; }
+      .hero-proof-top { margin: 22px 0 44px; font-size: 14px; }
+      .hero-act .btn-main, .hero-act .btn-ghost { padding: 17px 30px; font-size: 16px; }
+    }
+    .hero-gift { display: flex; align-items: center; gap: 12px; margin-top: 22px; padding: 12px 16px; max-width: 520px; border-radius: 14px; background: rgba(255,255,255,0.9); border: 1px solid rgba(196,43,43,0.22); color: var(--tx); font-size: 14px; line-height: 1.45; font-weight: 500; }
+    .hero-gift::before { content: none; }
+    .hg-ico { flex: 0 0 34px; height: 34px; border-radius: 10px; background: rgba(196,43,43,0.1); display: grid; place-items: center; }
+    .hg-ico svg { width: 18px; height: 18px; fill: none; stroke: var(--red); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    @media (max-width: 980px) { .hero-gift { display: flex; margin-top: 16px; padding: 10px 12px; font-size: 13.5px; } .hero-kicker { font-size: 12.5px; letter-spacing: 1.6px; margin-bottom: 18px; } }
+
+    @media (min-width: 981px) { .hero-gift { max-width: 640px; width: max-content; } }
+
+    @media (min-width: 981px) {
+      .hero-overlay:has(.hero-3) { top: 53%; }
+      .hero-proof-top { margin-bottom: clamp(48px, 10vh, 120px); }
+      .hero-gift { margin-top: 26px; }
+    }
+    @media (max-width: 980px) { .hero-proof-top { margin-bottom: clamp(24px, 6vh, 56px); } }
   </style>
 </head>
 <body>
@@ -348,12 +633,12 @@
       <a href="#" class="logo"><img src="img/logo.png" alt="Approvisor" /></a>
       <nav id="nav-links"><ul>
         <li><a href="#cum-functioneaza">Cum funcționează</a></li>
-        <li><a href="#module">Module</a></li>
-        <li><a href="#aplicatie">În aplicație</a></li>
+        <li><a href="#functii">Funcții</a></li>
+        <li><a href="preturi/">Prețuri</a></li>
         <li><a href="#faq">Întrebări frecvente</a></li>
       </ul></nav>
       <button class="nav-burger" aria-label="Deschide meniul" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
-      <a href="mailto:contact@approvisor.com?subject=Cerere%20demonstra%C8%9Bie%20Approvisor&amp;body=Bun%C4%83%20ziua%2C%0D%0A%0D%0AA%C8%99%20dori%20o%20demonstra%C8%9Bie%20Approvisor.%20V%C4%83%20las%20datele%20mele%3A%0D%0A%0D%0ANume%3A%0D%0ACompanie%3A%0D%0ANum%C4%83r%20de%20loca%C8%9Bii%3A%0D%0ATelefon%3A%0D%0AE-mail%3A%0D%0A%0D%0AV%C4%83%20mul%C8%9Bumesc!" class="nav-cta magnetic"><span class="cta-full">Solicită o demonstrație ↗</span><span class="cta-mini">Solicită demo ↗</span></a>
+      <a href="#contact" data-form class="nav-cta magnetic"><span class="cta-full">Solicitați o demonstrație</span><span class="cta-mini">Demonstrație</span></a>
     </div>
   </div>
 
@@ -365,284 +650,145 @@
         <picture class="hero-photo"><source srcset="img/hero-app.webp 2600w, img/hero-app-3840.webp 3840w" sizes="100vw" type="image/webp" /><img src="img/hero-app.jpg" alt="Dashboardul Approvisor pe un monitor, într-o bucătărie profesională" width="1900" height="1068" fetchpriority="high" /></picture>
         <div class="hero-scrim" aria-hidden="true"></div>
         <div class="hero-overlay">
-          <h1 class="rv">Comenzi. Facturi. Stoc.<br><em>Într-un singur sistem.</em></h1>
-          <p class="hero-sub rv">Trimite comenzile către furnizori în câteva minute și urmărește stocul, prețurile și food cost-ul la zi, pentru fiecare locație.</p>
-          <div class="hero-ctas rv">
-            <a href="#module" class="link-arrow">Vezi modulele <span class="ar" aria-hidden="true">&#8594;</span></a>
+          <div class="sec-label hero-for hero-kicker rv">Comenzi, facturi și costuri pentru lanțuri HoReCa</div>
+          <h1 class="hero-3 rv">
+            <span class="h3l"><span class="hp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 1.9-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg></span><span>Comparați prețurile <em>instant</em></span></span>
+            <span class="h3l"><span class="hp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="m9.5 14 2 2 4-4.5"/></svg></span><span>Verificați facturile <em>în&nbsp;secunde</em></span></span>
+            <span class="h3l"><span class="hp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></span><span>Calculați food cost-ul <em>automat</em></span></span>
+          </h1>
+          <p class="hero-proof hero-proof-top rv">Folosit zilnic într-un lanț HoReCa cu 10 locații</p>
+          <div class="hero-ctas hero-act rv">
+            <a class="btn-main magnetic" href="#contact" data-form>Solicitați o demonstrație</a>
           </div>
+          <p class="hero-gift rv"><span class="hg-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4z"/><path d="M3 7h18v4H3z"/><path d="M12 7v13"/><path d="M12 7c-1.5-3-5-3.5-5-1.2C7 7 9 7 12 7c3 0 5 0 5-1.2C17 3.5 13.5 4 12 7z"/></svg></span><span>Programați o demonstrație și primiți gratuit un raport cu cheltuielile din ultimele 3 luni.</span></p>
         </div>
       </div>
     </header>
 
-    <!-- PROBLEMA -->
-    <section class="sec" id="probleme">
+    <!-- CUM FUNCTIONEAZA: o zi de lucru, problema si rezolvarea pe fiecare etapa -->
+    <section class="sec" id="cum-functioneaza">
       <div class="inner">
         <div class="sec-head">
-          <div class="sec-label rv">Problema</div>
-          <h2 class="rv">Unde apar pierderile<br>de timp și bani</h2>
-          <p class="sec-sub rv">Pe măsură ce numărul de locații crește, comenzile, facturile și stocul devin tot mai greu de urmărit manual.</p>
-        </div>
-        <div class="prob-grid">
-          <div class="prob-card rv">
-            <div class="prob-idx">01</div>
-            <div class="prob-title">Comenzi trimise prin mesaje, fără evidență centralizată</div>
-            <p class="prob-desc">Comenzile transmise prin telefon sau mesaje sunt greu de urmărit. Nu este mereu clar ce s-a comandat, de cine, către ce furnizor și la ce preț.</p>
-            <div class="prob-sol">→ Comenzi și oferte centralizate</div>
-          </div>
-          <div class="prob-card rv">
-            <div class="prob-idx">02</div>
-            <div class="prob-title">Facturi greu de verificat manual</div>
-            <p class="prob-desc">Pot apărea diferențe între prețul negociat și cel facturat, iar abaterea este greu de observat manual. În timp, diferențele se pot aduna fără să fie detectate la timp.</p>
-            <div class="prob-sol">→ Verificare automată față de prețurile negociate</div>
-          </div>
-          <div class="prob-card rv">
-            <div class="prob-idx">03</div>
-            <div class="prob-title">Stoc și costuri calculate prea târziu</div>
-            <p class="prob-desc">Inventarul și food cost-ul sunt adesea calculate în tabele, după ce deciziile au fost deja luate. Platforma ajută echipa să vadă costurile actualizate, pentru fiecare locație.</p>
-            <div class="prob-sol">→ Stoc și costuri actualizate automat</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- FLOW -->
-    <section class="sec" id="cum-functioneaza">
-      <div class="inner flow">
-        <div class="flow-sticky">
           <div class="sec-label rv">Cum funcționează</div>
-          <h2 class="rv">Un ciclu complet,<br>un singur sistem</h2>
-          <p class="sec-sub rv">Fiecare etapă din aprovizionare este conectată: catalogul, comanda, factura, stocul și food cost-ul lucrează împreună.</p>
+          <h2 class="rv">De la comandă<br>la închiderea lunii</h2>
+          <p class="sec-sub rv">Aceleași date trec prin toate etapele. Nimic nu se introduce de două ori.</p>
+          <p class="sec-note rv">Capturile sunt din aplicație, cu date de test.</p>
         </div>
-        <div class="flow-steps">
+        <div class="flow-steps tl">
           <div class="flow-rail" aria-hidden="true"><i id="railFill"></i></div>
-          <div class="fstep">
-            <div class="fstep-num">PASUL 1</div>
-            <div class="fstep-name">Catalog și prețuri</div>
-            <p class="fstep-desc">Produsele, furnizorii și listele de prețuri negociate sunt păstrate într-un singur loc.</p>
+          <div class="fstep tl-step">
+            <div class="tl-text">
+              <div class="fstep-num">ETAPA 1</div>
+              <div class="fstep-name">Comanda</div>
+              <div class="tl-row tl-now"><span class="tl-k">Azi</span><p>Ofertele vin pe e&#8209;mail, WhatsApp sau în Excel, iar comenzile pleacă pe rând către fiecare furnizor.</p></div>
+              <div class="tl-row tl-new"><span class="tl-k">Cu Approvisor</span><p>Vedeți același produs la toți furnizorii, de la cel mai ieftin, și puneți totul într-un singur coș. Fiecare furnizor primește pe e&#8209;mail comanda lui.</p></div>
+            </div>
+            <figure class="shot tl-shot">
+              <div class="frame frame-plain"><picture><source media="(max-width: 760px)" srcset="img/app-comparatie-m.webp" type="image/webp" /><source srcset="img/app-comparatie.webp" type="image/webp" /><img src="img/app-comparatie.jpg" alt="Aceeași făină la cinci furnizori, ordonată după preț" width="2000" height="1250" loading="lazy" /></picture></div>
+              <figcaption hidden>Comanda<span>Aceeași făină la cinci furnizori, ordonată după preț</span></figcaption>
+            </figure>
           </div>
-          <div class="fstep">
-            <div class="fstep-num">PASUL 2</div>
-            <div class="fstep-name">Comandă și aprobare</div>
-            <p class="fstep-desc">Managerul pregătește comanda, responsabilul o aprobă, iar furnizorul primește automat comanda pe e-mail.</p>
+          <div class="fstep tl-step">
+            <div class="tl-text">
+              <div class="fstep-num">ETAPA 2</div>
+              <div class="fstep-name">Factura</div>
+              <div class="tl-row tl-now"><span class="tl-k">Azi</span><p>Cu zeci de produse pe fiecare factură, chiar și diferențele mici de preț pot trece neobservate.</p></div>
+              <div class="tl-row tl-new"><span class="tl-k">Cu Approvisor</span><p>Fiecare linie este comparată cu prețul negociat valabil la data facturii. Diferențele apar marcate pe fiecare linie, cu cantitatea, prețul facturat și cel de referință. Într-un lanț cu 10 locații, o lună întreagă de facturi se verifică în mai puțin de 10 secunde.</p></div>
+            </div>
+            <figure class="shot tl-shot">
+              <div class="frame frame-plain"><picture><source media="(max-width: 760px)" srcset="img/app-validare-m.webp" type="image/webp" /><source srcset="img/app-validare.webp" type="image/webp" /><img src="img/app-validare.jpg" alt="Linii de factură cu diferențe de preț semnalate" width="2000" height="1250" loading="lazy" /></picture></div>
+              <figcaption hidden>Factura<span>Linii de factură cu diferențe de preț semnalate</span></figcaption>
+            </figure>
           </div>
-          <div class="fstep">
-            <div class="fstep-num">PASUL 3</div>
-            <div class="fstep-name">Facturi și validare</div>
-            <p class="fstep-desc">Factura este comparată automat cu prețurile negociate, linie cu linie.</p>
+          <div class="fstep tl-step">
+            <div class="tl-text">
+              <div class="fstep-num">ETAPA 3</div>
+              <div class="fstep-name">Stocul</div>
+              <div class="tl-row tl-now"><span class="tl-k">Azi</span><p>Stocul real se află abia la inventar, iar pierderile se văd greu.</p></div>
+              <div class="tl-row tl-new"><span class="tl-k">Cu Approvisor</span><p>Stocul se actualizează automat din facturi. Echipa înregistrează vânzările, pierderile și transferurile, iar voi vedeți stocul și valoarea lui pe fiecare locație.</p></div>
+            </div>
+            <figure class="shot tl-shot">
+              <div class="frame frame-plain"><picture><source media="(max-width: 760px)" srcset="img/app-stoc-m.webp" type="image/webp" /><source srcset="img/app-stoc.webp" type="image/webp" /><img src="img/app-stoc.jpg" alt="Stocul unei locații, cu valoarea mărfii" width="2000" height="1250" loading="lazy" /></picture></div>
+              <figcaption hidden>Stocul<span>Stocul unei locații, cu valoarea mărfii</span></figcaption>
+            </figure>
           </div>
-          <div class="fstep">
-            <div class="fstep-num">PASUL 4</div>
-            <div class="fstep-name">Stoc și food cost</div>
-            <p class="fstep-desc">Facturile validate actualizează stocul, iar food cost-ul se calculează cu prețurile la zi.</p>
+          <div class="fstep tl-step">
+            <div class="tl-text">
+              <div class="fstep-num">ETAPA 4</div>
+              <div class="fstep-name">Food cost&#8209;ul</div>
+              <div class="tl-row tl-now"><span class="tl-k">Azi</span><p>Costul preparatelor se calculează cu prețuri vechi.</p></div>
+              <div class="tl-row tl-new"><span class="tl-k">Cu Approvisor</span><p>Food cost&#8209;ul fiecărei rețete se recalculează automat cu prețurile de pe facturi.</p></div>
+            </div>
+            <figure class="shot tl-shot">
+              <div class="frame frame-plain"><picture><source media="(max-width: 760px)" srcset="img/app-reteta-m.webp" type="image/webp" /><source srcset="img/app-reteta.webp" type="image/webp" /><img src="img/app-reteta.jpg" alt="Rețetă cu costul porției și food cost-ul calculate" width="2000" height="1250" loading="lazy" /></picture></div>
+              <figcaption hidden>Food cost-ul<span>Rețetă cu costul porției și food cost-ul calculate</span></figcaption>
+            </figure>
+          </div>
+          <div class="fstep tl-step">
+            <div class="tl-text">
+              <div class="fstep-num">ETAPA 5</div>
+              <div class="fstep-name">Cheltuielile</div>
+              <div class="tl-row tl-now"><span class="tl-k">Azi</span><p>Aflați abia la finalul lunii cât a cheltuit fiecare locație.</p></div>
+              <div class="tl-row tl-new"><span class="tl-k">Cu Approvisor</span><p>Vedeți cheltuielile la zi, pe locație, furnizor și produs, cu detaliere până la linia de factură.</p></div>
+            </div>
+            <figure class="shot tl-shot">
+              <div class="frame frame-plain"><picture><source media="(max-width: 760px)" srcset="img/app-statistici-m.webp" type="image/webp" /><source srcset="img/app-statistici.webp" type="image/webp" /><img src="img/app-statistici.jpg" alt="Cheltuieli pe furnizor, locație, produse și tip de factură" width="2000" height="1250" loading="lazy" /></picture></div>
+              <figcaption hidden>Cheltuielile<span>Cheltuieli pe furnizor, locație, produse și tip de factură</span></figcaption>
+            </figure>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- STATS -->
-    <section class="sec" id="cifre" style="padding-top: 0;">
-      <div class="inner">
-        <div class="stats">
-          <div class="stat rv"><div class="stat-big"><span data-count="3400">0</span>+</div><div class="stat-lbl">comenzi procesate</div></div>
-          <div class="stat rv"><div class="stat-big"><span data-count="9000">0</span>+</div><div class="stat-lbl">facturi verificate</div></div>
-          <div class="stat rv"><div class="stat-big"><span data-count="700">0</span>+</div><div class="stat-lbl">produse adăugate<br>în catalog</div></div>
-          <div class="stat rv"><div class="stat-big"><span data-count="10">0</span></div><div class="stat-lbl">locații active<br>într-un lanț HoReCa</div></div>
-        </div>
-      </div>
-    </section>
 
 
-    <!-- MODULE: master/detail explorer -->
-    <section class="mods" id="module">
-      <div class="inner mods-head">
-        <div class="sec-label rv">Module</div>
-        <h2 class="rv">Modulele principale<br>ale platformei</h2>
-      </div>
+
+
+
+
+
+    <!-- FUNCTII: tot ce face aplicatia, pe module -->
+    <section class="mods" id="functii">
       <div class="inner">
-        <div class="modx rv">
-          <div class="modx-list" role="tablist" aria-label="Module Approvisor">
-            <button class="modx-item active" role="tab" id="mtab-catalog" aria-controls="mpan-catalog" aria-selected="true" data-mod="catalog">
-              <span class="modx-num">01</span>
-              <span class="modx-name">Catalog<i>Prețurile furnizorilor, unul lângă altul</i></span>
-              <span class="modx-ar" aria-hidden="true">&#8594;</span>
-            </button>
-            <button class="modx-item" role="tab" id="mtab-comenzi" aria-controls="mpan-comenzi" aria-selected="false" tabindex="-1" data-mod="comenzi">
-              <span class="modx-num">02</span>
-              <span class="modx-name">Comenzi<i>Comandă centralizată către furnizori</i></span>
-              <span class="modx-ar" aria-hidden="true">&#8594;</span>
-            </button>
-            <button class="modx-item" role="tab" id="mtab-validare" aria-controls="mpan-validare" aria-selected="false" tabindex="-1" data-mod="validare">
-              <span class="modx-num">03</span>
-              <span class="modx-name">Validare facturi<i>Preț negociat față de preț facturat</i></span>
-              <span class="modx-ar" aria-hidden="true">&#8594;</span>
-            </button>
-            <button class="modx-item" role="tab" id="mtab-gestiune" aria-controls="mpan-gestiune" aria-selected="false" tabindex="-1" data-mod="gestiune">
-              <span class="modx-num">04</span>
-              <span class="modx-name">Stoc și food cost<i>Food cost pe fiecare locație</i></span>
-              <span class="modx-ar" aria-hidden="true">&#8594;</span>
-            </button>
-            <button class="modx-item" role="tab" id="mtab-statistici" aria-controls="mpan-statistici" aria-selected="false" tabindex="-1" data-mod="statistici">
-              <span class="modx-num">05</span>
-              <span class="modx-name">Statistici<i>Cheltuieli pe furnizor și locație</i></span>
-              <span class="modx-ar" aria-hidden="true">&#8594;</span>
-            </button>
+        <div class="fx">
+          <div class="fx-head">
+            <div class="sec-label rv">Funcții</div>
+            <h2 class="rv">Tot ce face aplicația</h2>
+          </div>
+          <div class="modx-list rv" role="tablist" aria-label="Funcțiile aplicației, pe module">
+            <button class="modx-item active" role="tab" id="mtab-comenzi" aria-controls="mpan-comenzi" aria-selected="true" data-mod="comenzi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 1.9-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Comenzi</span></button>
+            <button class="modx-item" role="tab" id="mtab-facturi" aria-controls="mpan-facturi" aria-selected="false" tabindex="-1" data-mod="facturi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="m9.5 14 2 2 4-4.5"/></svg><span>Facturi și prețuri</span></button>
+            <button class="modx-item" role="tab" id="mtab-statistici" aria-controls="mpan-statistici" aria-selected="false" tabindex="-1" data-mod="statistici"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg><span>Statistici</span></button>
+            <button class="modx-item" role="tab" id="mtab-gestiune" aria-controls="mpan-gestiune" aria-selected="false" tabindex="-1" data-mod="gestiune"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg><span>Gestiune</span></button>
+            <button class="modx-item" role="tab" id="mtab-administrare" aria-controls="mpan-administrare" aria-selected="false" tabindex="-1" data-mod="administrare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span>Administrare</span></button>
           </div>
           <div class="modx-panel">
-            <div class="modx-pane active" role="tabpanel" id="mpan-catalog" aria-labelledby="mtab-catalog" data-mod="catalog">
-              <div>
-                <div class="mod-name">Catalog</div>
-                <p class="mod-desc">Produsele, furnizorii și listele tale de prețuri sunt organizate într-un catalog propriu. Vezi același produs la mai mulți furnizori și alegi pe baza prețurilor negociate.</p>
-                <div class="mod-tags"><span class="mod-tag">Toți furnizorii la un loc</span><span class="mod-tag">Compari prețuri</span><span class="mod-tag">Liste negociate</span></div>
-              </div>
-              <div class="mod-visual">
-                <div class="mv-label">Piept de pui 1kg · de la 3 furnizori</div>
-                <div class="price-row"><span class="nm">Furnizor Demo A</span><span class="price-ok">18,90 lei</span></div>
-                <div class="price-row"><span class="nm">Furnizor Demo B</span><span class="price-ok">17,40 lei</span><span class="badge-ok">cel mai bun</span></div>
-                <div class="price-row"><span class="nm">Furnizor Demo C</span><span class="price-ok">19,20 lei</span></div>
-              </div>
+            <div class="modx-pane active" role="tabpanel" id="mpan-comenzi" aria-labelledby="mtab-comenzi" data-mod="comenzi">
+              <div class="mod-head"><div class="mod-name">Comenzi</div><p class="mod-lead">Din telefon, către toți furnizorii</p></div>
+              <div class="feat-grid"><div class="feat"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7h6z"/><path d="m19 7-3 7h6z"/><path d="M8 21h8"/></svg></span><b>Prețuri comparate</b><span class="fd">Același produs la toți furnizorii, de la cel mai ieftin.</span></div><div class="feat"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><b>Un coș, comenzi separate</b><span class="fd">Fiecare furnizor primește pe e&#8209;mail doar comanda lui, cu locația în copie.</span></div><div class="feat"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4-5"/></svg></span><b>Minimul de comandă</b><span class="fd">Coșul arată cât mai lipsește până la minimul fiecărui furnizor.</span></div><div class="feat"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v10H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></span><b>Livrare și observații</b><span class="fd">Zi de livrare și observații pe fiecare furnizor și pe fiecare produs.</span></div><div class="feat"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m17 2 3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="m7 22-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg></span><b>Comenzi repetate și istoric</b><span class="fd">Comenzile care se repetă se refac dintr-un clic.</span></div><div class="feat"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span><b>Aprobarea comenzilor</b><span class="fd">Aprobatori pe furnizor și reguli pe locație. În coș se vede cine mai are de aprobat.</span></div></div>
             </div>
-            <div class="modx-pane" role="tabpanel" id="mpan-comenzi" aria-labelledby="mtab-comenzi" data-mod="comenzi" hidden>
-              <div>
-                <div class="mod-name">Comenzi</div>
-                <p class="mod-desc">Construiești comanda din catalog și o trimiți către toți furnizorii dintr-o singură acțiune. Aprobarea se poate face în platformă, înainte de trimitere.</p>
-                <div class="mod-tags"><span class="mod-tag">Coș rapid</span><span class="mod-tag">O singură acțiune pentru toți furnizorii</span><span class="mod-tag">Aprobare</span></div>
-              </div>
-              <div class="mod-visual">
-                <div class="mv-label">Coșul tău · 3 furnizori</div>
-                <div class="price-row"><span class="qty">12 ×</span><span class="nm">Piept de pui · Furnizor Demo B</span></div>
-                <div class="price-row"><span class="qty">8 ×</span><span class="nm">Ulei floarea soarelui · Furnizor Demo A</span></div>
-                <div class="price-row"><span class="qty">20 ×</span><span class="nm">Roșii · Furnizor Demo C</span></div>
-              </div>
-            </div>
-            <div class="modx-pane" role="tabpanel" id="mpan-validare" aria-labelledby="mtab-validare" data-mod="validare" hidden>
-              <div>
-                <div class="mod-name">Validare facturi</div>
-                <p class="mod-desc">Platforma compară prețul facturat cu prețul negociat și semnalează automat diferențele, înainte ca factura să fie plătită.</p>
-                <div class="mod-tags"><span class="mod-tag">Negociat față de facturat</span><span class="mod-tag">Verificare automată</span><span class="mod-tag">Alertă la diferențe</span></div>
-              </div>
-              <div class="mod-visual">
-                <div class="mv-label">Rezultat validare</div>
-                <div class="price-row"><span class="nm">Ulei floarea soarelui 5L</span><span class="price-ok">38,50 lei</span><span class="badge-ok">OK</span></div>
-                <div class="price-row"><span class="nm">Făină albă tip 550</span><span class="price-warn">4,20 lei</span><span class="badge-warn">+6%</span></div>
-                <div class="price-row"><span class="nm">Zahăr cristal 1kg</span><span class="price-ok">6,80 lei</span><span class="badge-ok">OK</span></div>
-              </div>
-            </div>
-            <div class="modx-pane" role="tabpanel" id="mpan-gestiune" aria-labelledby="mtab-gestiune" data-mod="gestiune" hidden>
-              <div>
-                <div class="mod-name">Stoc și food cost</div>
-                <p class="mod-desc">Stocul se actualizează pe baza facturilor validate, pentru fiecare locație. Food cost-ul poate fi urmărit cu prețurile actualizate.</p>
-                <div class="mod-tags"><span class="mod-tag">Stoc la zi</span><span class="mod-tag">Food cost pe rețetă</span><span class="mod-tag">Pe locație</span></div>
-              </div>
-              <div class="mod-visual">
-                <div class="mv-label">Rețetă · Burger clasic</div>
-                <div class="price-row"><span class="nm">Chiflă brioche</span><span class="price-ok">1,20 lei</span></div>
-                <div class="price-row"><span class="nm">Carne vită 180g</span><span class="price-ok">4,60 lei</span></div>
-                <div class="mv-barline"><span class="nm">Food cost</span><span class="mv-bar"><i style="width:31%"></i></span><span class="mv-pct">31%</span></div>
-              </div>
+            <div class="modx-pane" role="tabpanel" id="mpan-facturi" aria-labelledby="mtab-facturi" data-mod="facturi" hidden>
+              <div class="mod-head"><div class="mod-name">Facturi și prețuri</div><p class="mod-lead">Fiecare linie verificată</p></div>
+              <div class="feat-grid"><div class="feat"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 7.9"/><path d="M12 12v8"/><path d="m9 17 3 3 3-3"/></svg></span><b>Facturile vin din SPV</b><span class="fd">Sincronizare automată cu e&#8209;Factura, fără introducere manuală.</span></div><div class="feat"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="m8 11 2 2 4-4"/></svg></span><b>Verificare față de prețul negociat</b><span class="fd">Fiecare linie, cu prețul valabil la data facturii.</span></div><div class="feat"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M15.4 9.6a6 6 0 1 1-5.8 5.8"/></svg></span><b>Cât ați plătit în plus</b><span class="fd">Clasament pe furnizori, produse și facturi, cu export în Excel.</span></div><div class="feat"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></svg></span><b>Oferte din Excel</b><span class="fd">Listele furnizorilor se încarcă direct, cu verificare înainte de publicare.</span></div><div class="feat"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><b>Prețuri pe perioade</b><span class="fd">Promoții cu dată de expirare și revenire automată la prețul vechi.</span></div><div class="feat"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span><b>Istoricul prețurilor</b><span class="fd">Fiecare schimbare de preț rămâne vizibilă.</span></div></div>
             </div>
             <div class="modx-pane" role="tabpanel" id="mpan-statistici" aria-labelledby="mtab-statistici" data-mod="statistici" hidden>
-              <div>
-                <div class="mod-name">Statistici</div>
-                <p class="mod-desc">Vezi cheltuielile pe furnizor, locație și categorie. Poți analiza datele până la nivel de produs sau linie de factură.</p>
-                <div class="mod-tags"><span class="mod-tag">Cheltuieli și comenzi</span><span class="mod-tag">Stoc și producție</span><span class="mod-tag">Detaliere pe factură</span></div>
-              </div>
-              <div class="mod-visual">
-                <div class="mv-label">Cheltuieli · Iunie</div>
-                <div class="mv-big">84.320<small>lei</small></div>
-                <div class="mv-barline"><span class="nm">Furnizor Demo A</span><span class="mv-bar"><i style="width:38%"></i></span><span class="mv-pct">38%</span></div>
-                <div class="mv-barline"><span class="nm">Furnizor Demo B</span><span class="mv-bar"><i style="width:27%"></i></span><span class="mv-pct">27%</span></div>
-              </div>
+              <div class="mod-head"><div class="mod-name">Statistici</div><p class="mod-lead">Cheltuieli pe tot lanțul</p></div>
+              <div class="feat-grid"><div class="feat"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></span><b>Patru grafice</b><span class="fd">Cheltuieli pe furnizori, locații, produse și tipuri de facturi, cu suma și procentul fiecăreia.</span></div><div class="feat"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg></span><b>Filtre</b><span class="fd">Perioadă, furnizor, locație, produs și tip de factură.</span></div><div class="feat"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 9 11 4-5 2-2 5z"/><path d="m4 4 2 2M9 3v2M3 9h2"/></svg></span><b>Clic pe grafic</b><span class="fd">Un clic pe grafic filtrează lista de dedesubt.</span></div><div class="feat"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6h11M10 12h11M10 18h11"/><path d="M4 6h1v4M4 10h2"/><path d="M4 14h2l-2 4h2"/></svg></span><b>Top produse</b><span class="fd">Produsele pe care cheltuiți cel mai mult, cu lista completă.</span></div><div class="feat"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h5"/></svg></span><b>Până la factură</b><span class="fd">Factura se deschide direct din raport.</span></div><div class="feat"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><b>Fără introducere manuală</b><span class="fd">Totul se calculează din facturi.</span></div></div>
+            </div>
+            <div class="modx-pane" role="tabpanel" id="mpan-gestiune" aria-labelledby="mtab-gestiune" data-mod="gestiune" hidden>
+              <div class="mod-head"><div class="mod-name">Gestiune</div><p class="mod-lead">Stoc, rețete și food cost</p></div>
+              <div class="feat-grid"><div class="feat"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg></span><b>Stoc pe locație</b><span class="fd">Intrările vin din facturi, iar transferurile între locații se văd ca trimise și primite.</span></div><div class="feat"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/><path d="M19 5 5 19"/></svg></span><b>Rețete și food cost</b><span class="fd">Costul porției din prețurile de pe facturi, cu sub-rețete și produse vândute la cântar.</span></div><div class="feat"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M9 8h6"/></svg></span><b>Biblioteca centrală de rețete</b><span class="fd">Rețete standard pentru tot lanțul, adaptate apoi pe fiecare locație.</span></div><div class="feat"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h3v3H8z"/></svg></span><b>Meniul pe zi</b><span class="fd">Ce s-a gătit, vândut, rămas și pierdut, cu food cost&#8209;ul zilei.</span></div><div class="feat"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="m9 13 2 2 4-4"/></svg></span><b>Inventar în trei pași</b><span class="fd">Numărați, verificați și închideți, cu raport de diferențe.</span></div><div class="feat"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg></span><b>Pierderi și rapoarte</b><span class="fd">Pierderile neobișnuite ajung la verificare. Rapoarte cu marja pe zile și consumul de marfă.</span></div></div>
+            </div>
+            <div class="modx-pane" role="tabpanel" id="mpan-administrare" aria-labelledby="mtab-administrare" data-mod="administrare" hidden>
+              <div class="mod-head"><div class="mod-name">Administrare</div><p class="mod-lead">Toate locațiile, gestionate central</p></div>
+              <div class="feat-grid"><div class="feat"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg></span><b>Roluri și acces</b><span class="fd">Fiecare manager vede doar locația lui.</span></div><div class="feat"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><b>Același catalog pentru toți</b><span class="fd">Produse, furnizori și prețuri comune pentru toate locațiile.</span></div><div class="feat"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><b>Furnizori pe locații</b><span class="fd">Un furnizor poate fi vizibil doar la anumite locații.</span></div><div class="feat"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l7 4V6l-7 4z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg></span><b>Anunțuri</b><span class="fd">Mesaje de la birou către manageri, direct în aplicație.</span></div><div class="feat"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><b>E-mailul către furnizor</b><span class="fd">Alegeți ce apare în comandă, de exemplu prețul sau observațiile.</span></div><div class="feat"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg></span><b>Export oricând</b><span class="fd">Datele rămân la voi și se exportă în Excel.</span></div></div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SCREENSHOTS -->
-    <section class="sec" id="aplicatie">
-      <div class="inner">
-        <div class="sec-head">
-          <div class="sec-label rv">În aplicație</div>
-          <h2 class="rv">Cum arată<br>în Approvisor</h2>
-        </div>
-        <div class="shots-carousel">
-          <div class="shots-track">
-          <figure class="shot rv">
-            <div class="frame">
-              <div class="frame-bar"><span></span><span></span><span></span></div>
-              <picture><source srcset="img/screen-catalog.webp" type="image/webp" /><img src="img/screen-catalog.png" alt="Catalog în Approvisor" loading="lazy" /></picture>
-            </div>
-            <figcaption>Catalog<span>Produse și prețuri centralizate</span></figcaption>
-          </figure>
-          <figure class="shot rv">
-            <div class="frame">
-              <div class="frame-bar"><span></span><span></span><span></span></div>
-              <picture><source srcset="img/screen-comenzi.webp" type="image/webp" /><img src="img/screen-comenzi.png" alt="Comenzi în Approvisor" loading="lazy" /></picture>
-            </div>
-            <figcaption>Comenzi<span>Comenzi trimise către furnizori</span></figcaption>
-          </figure>
-          <figure class="shot rv">
-            <div class="frame">
-              <div class="frame-bar"><span></span><span></span><span></span></div>
-              <picture><source srcset="img/screen-statistici.webp" type="image/webp" /><img src="img/screen-statistici.png" alt="Statistici în Approvisor" loading="lazy" /></picture>
-            </div>
-            <figcaption>Statistici<span>Rapoarte despre cheltuieli și comenzi</span></figcaption>
-          </figure>
-          <figure class="shot rv">
-            <div class="frame">
-              <div class="frame-bar"><span></span><span></span><span></span></div>
-              <picture><source srcset="img/screen-validare.webp" type="image/webp" /><img src="img/screen-validare.png" alt="Validare facturi în Approvisor" loading="lazy" /></picture>
-            </div>
-            <figcaption>Validare facturi<span>Preț negociat comparat cu prețul facturat</span></figcaption>
-          </figure>
-          <figure class="shot rv">
-            <div class="frame">
-              <div class="frame-bar"><span></span><span></span><span></span></div>
-              <picture><source srcset="img/screen-gestiune.webp" type="image/webp" /><img src="img/screen-gestiune.png" alt="Gestiune și costuri în Approvisor" loading="lazy" /></picture>
-            </div>
-            <figcaption>Stoc și food cost<span>Stoc și food cost pe locație</span></figcaption>
-          </figure>
-          </div>
-          <button class="car-btn prev" aria-label="Categoria anterioară">&#8592;</button>
-          <button class="car-btn next" aria-label="Categoria următoare">&#8594;</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- TESTIMONIALE -->
-    <section class="sec" id="testimoniale" style="padding-top: 0;">
-      <div class="inner">
-        <div class="sec-head">
-          <div class="sec-label rv">Testimoniale</div>
-          <h2 class="rv">Ce spun utilizatorii<br>platformei</h2>
-        </div>
-        <div class="quotes">
-          <figure class="quote rv">
-            <div class="q-mark">&#8220;</div>
-            <p>Ca să știu cât cheltuiesc pe toate locațiile, îmi lua o zi de adunat facturi. Acum văd totul într-un loc, în timp real, și nu mai iau decizii pe estimări.</p>
-            <figcaption><b>Patron</b>Lanț HoReCa · 10 locații</figcaption>
-          </figure>
-          <figure class="quote rv">
-            <div class="q-mark">&#8220;</div>
-            <p>Văd același produs la toți furnizorii, cu prețul lor, unul lângă altul. Negociez cu cifre, nu din memorie, iar diferențele de pe facturi nu mai trec neobservate.</p>
-            <figcaption><b>Director de achiziții</b>Lanț HoReCa</figcaption>
-          </figure>
-          <figure class="quote rv">
-            <div class="q-mark">&#8220;</div>
-            <p>Comanda zilnică o făceam pe telefon, cu fiecare furnizor pe rând. Acum o închei în câteva minute și pleacă singură la toți. Am recâștigat prima oră din zi.</p>
-            <figcaption><b>Manager de locație</b>Lanț HoReCa</figcaption>
-          </figure>
-          <figure class="quote rv">
-            <div class="q-mark">&#8220;</div>
-            <p>Văd food cost-ul pe fiecare rețetă, cu prețurile la zi. Când se scumpește un ingredient, știu imediat ce preparat mă costă mai mult și ajustez meniul.</p>
-            <figcaption><b>Șef-bucătar</b>Lanț HoReCa</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
+    <!-- FAQ: obiecțiile reale (lecția 20) -->
     <section class="sec" id="faq" style="padding-top: 0;">
       <div class="inner">
         <div class="sec-head">
@@ -651,36 +797,36 @@
         </div>
         <div class="faq rv">
           <details>
-            <summary>Ce presupune implementarea?</summary>
-            <div class="faq-a">Implementarea se face treptat. Începem cu locațiile și furnizorii principali, importăm catalogul de produse și listele de prețuri, apoi configurăm rolurile pentru utilizatori. Echipa noastră te ajută cu transferul datelor.</div>
+            <summary>Cât costă?</summary>
+            <div class="faq-a">Prețul este pe locație, pe lună, fără TVA, și pornește de la 45 €. La început se plătește o singură dată implementarea. Toate detaliile sunt pe <a href="preturi/">pagina de prețuri</a>, iar după demonstrație primiți oferta cu costul total pentru primul an.</div>
           </details>
           <details>
-            <summary>Se poate începe cu un număr redus de locații?</summary>
-            <div class="faq-a">Da. Recomandăm validarea fluxului pe câteva locații: catalog, comenzi, aprobări. Extinderea la nivelul întregului lanț se face după această etapă.</div>
+            <summary>Ce trebuie să pregătim pentru implementare?</summary>
+            <div class="faq-a">Listele de prețuri negociate cu furnizorii și o persoană de contact din partea voastră. Facturile vin direct din SPV, iar din acel moment pornește verificarea lor.</div>
           </details>
           <details>
-            <summary>Cum se stabilește prețul?</summary>
-            <div class="faq-a">Prețul se stabilește în funcție de numărul de locații. După o demonstrație a platformei cu datele lanțului, trimitem o ofertă personalizată.</div>
+            <summary>Garantați o anumită sumă recuperată?</summary>
+            <div class="faq-a">Nu. Fiecare diferență este verificată în context înainte de a fi tratată drept eroare. Suma reală o arată verificarea facturilor, după ce listele de prețuri sunt în aplicație.</div>
           </details>
           <details>
-            <summary>Furnizorii trebuie să instaleze ceva?</summary>
-            <div class="faq-a">Nu. Furnizorii primesc comenzile automat, pe e-mail, fără cont și fără nicio aplicație de instalat. În platformă rămâne evidența completă: ce s-a trimis, către cine și când.</div>
+            <summary>Ce se întâmplă dacă managerii nu adoptă aplicația?</summary>
+            <div class="faq-a">Abonamentul nu are perioadă minimă: vă opriți oricând, fără alte costuri, iar datele rămân la voi, cu export oricând. Puteți începe cu câteva locații și extinde apoi.</div>
+          </details>
+          <details>
+            <summary>Avem deja POS cu gestiune. De ce am avea nevoie de Approvisor?</summary>
+            <div class="faq-a">Approvisor nu înlocuiește casa de marcat și nu emite bonuri. POS-ul rămâne neschimbat. Approvisor acoperă achizițiile: comanda către furnizori și verificarea fiecărei facturi față de prețul negociat.</div>
+          </details>
+          <details>
+            <summary>Furnizorii trebuie să facă ceva?</summary>
+            <div class="faq-a">Nu. Furnizorii primesc comenzile pe e-mail, fără cont și fără nicio aplicație. Pentru furnizorii care lucrează doar telefonic, stabilim împreună procedura.</div>
+          </details>
+          <details>
+            <summary>Cine actualizează prețurile și legăturile după implementare?</summary>
+            <div class="faq-a">Administratorul vostru, direct în aplicație. Prețurile noi se importă din Excel și se pot programa din timp, iar produsele deja cunoscute se leagă singure de pe facturi; rămân de legat doar produsele noi. La cerere, ne ocupăm noi de ele, prin serviciul administrat.</div>
           </details>
           <details>
             <summary>Ce vede fiecare rol în aplicație?</summary>
-            <div class="faq-a">Accesul este configurat pe roluri. Managerul de locație vede comenzile, stocul și costurile locației sale. Administratorul are acces la catalog, furnizori, prețuri, aprobări, comenzi și statistici pentru toate locațiile.</div>
-          </details>
-          <details>
-            <summary>Comenzile pot fi aprobate înainte de trimitere?</summary>
-            <div class="faq-a">Da. Aprobarea se face în aplicație, înainte de trimitere, pe baza unor reguli configurate pe locație și pe furnizor.</div>
-          </details>
-          <details>
-            <summary>Se păstrează istoricul comenzilor?</summary>
-            <div class="faq-a">Da. Fiecare comandă se păstrează în istoric, cu locația, furnizorul, produsele, persoana care a plasat-o și data trimiterii. Istoricul susține controlul intern și comparațiile între locații.</div>
-          </details>
-          <details>
-            <summary>Cum se actualizează prețurile?</summary>
-            <div class="faq-a">Listele de prețuri negociate sunt păstrate în catalog și gestionate centralizat de administrator. Orice diferență dintre prețul negociat și prețul facturat este semnalată automat, linie cu linie.</div>
+            <div class="faq-a">Accesul este configurat pe roluri. Managerul de locație vede comenzile și costurile locației sale. Administratorul are acces la catalog, furnizori, prețuri, aprobări și rapoarte pentru toate locațiile.</div>
           </details>
         </div>
       </div>
@@ -690,14 +836,36 @@
     <section class="cta" id="contact">
       <div class="inner">
         <div class="cta-card rv">
-          <div class="sec-label" style="justify-content:center">Începe acum</div>
-          <h2>Înlocuiește mesajele și tabelele<br>cu un singur sistem</h2>
-          <p>Spune-ne cum funcționează lanțul tău, iar noi îți demonstrăm cum poate fi configurat Approvisor pentru locațiile, furnizorii și datele tale.</p>
-          <div class="hero-ctas" style="justify-content:center">
-            <a href="mailto:contact@approvisor.com?subject=Cerere%20demonstra%C8%9Bie%20Approvisor&amp;body=Bun%C4%83%20ziua%2C%0D%0A%0D%0AA%C8%99%20dori%20o%20demonstra%C8%9Bie%20Approvisor.%20V%C4%83%20las%20datele%20mele%3A%0D%0A%0D%0ANume%3A%0D%0ACompanie%3A%0D%0ANum%C4%83r%20de%20loca%C8%9Bii%3A%0D%0ATelefon%3A%0D%0AE-mail%3A%0D%0A%0D%0AV%C4%83%20mul%C8%9Bumesc!" class="btn-main magnetic">Solicită o demonstrație ↗</a>
-            <a href="mailto:contact@approvisor.com" class="btn-ghost magnetic">Contactează-ne</a>
+          <div class="sec-label" style="justify-content:center">Pașii următori</div>
+          <h2>Vedeți aplicația<br>în 30 de minute</h2>
+          <p>Vă arătăm aplicația pe ecranele reale și răspundem la întrebările voastre. După demonstrație primiți gratuit un raport cu cheltuielile din ultimele 3 luni, pe furnizori, locații și produse.</p>
+          <form class="demo-form" id="demoForm" action="https://formsubmit.co/contact@approvisor.com" method="POST" novalidate>
+            <input type="hidden" name="_subject" value="Cerere demonstrație Approvisor">
+            <input type="hidden" name="_template" value="table">
+            <input type="text" name="_honey" class="df-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="df-grid">
+              <label class="df-f"><span>Nume</span><input name="Nume" autocomplete="name" required></label>
+              <label class="df-f"><span>Companie</span><input name="Companie" autocomplete="organization" required></label>
+              <label class="df-f"><span>Telefon</span><input name="Telefon" type="tel" autocomplete="tel" inputmode="tel" required></label>
+              <label class="df-f"><span>E-mail <em>(opțional)</em></span><input name="E-mail" type="email" autocomplete="email"></label>
+              <fieldset class="df-f df-wide df-loc" id="dfLoc"><legend>Număr de locații</legend>
+                <div class="df-opts">
+                  <label><input type="radio" name="Locatii" value="1-2"><span>1-2</span></label>
+                  <label><input type="radio" name="Locatii" value="3-5"><span>3-5</span></label>
+                  <label><input type="radio" name="Locatii" value="6-10"><span>6-10</span></label>
+                  <label><input type="radio" name="Locatii" value="Peste 10"><span>Peste 10</span></label>
+                </div>
+              </fieldset>
+            </div>
+            <p class="df-err" id="dfErr" role="alert"></p>
+            <button type="submit" class="btn-main df-btn" id="dfBtn">Solicitați demonstrația</button>
+            <p class="df-legal">Folosim datele doar ca să vă contactăm pentru demonstrație.</p>
+          </form>
+          <div class="df-ok" id="dfOk" hidden tabindex="-1">
+            <b>Am primit cererea.</b>
+            <span>Vă sunăm în curând ca să stabilim ora demonstrației.</span>
           </div>
-          <div class="cta-notes"><span>Preț stabilit în funcție de numărul de locații</span><span>Asistență la configurare și importul datelor</span></div>
+          <div class="cta-notes"><span>Raport gratuit după demonstrație</span><span>Fără perioadă minimă de abonament</span><span>Datele rămân la voi</span></div>
         </div>
       </div>
     </section>
@@ -705,7 +873,7 @@
     <footer>
       <div class="inner f-in">
         <img src="img/logo.png" alt="Approvisor" />
-        <p>© 2026 Approvisor · Platformă de achiziții pentru HoReCa</p>
+        <p>© 2026 Approvisor · Comenzi, facturi și costuri pentru lanțuri HoReCa</p>
         <a href="mailto:contact@approvisor.com">contact@approvisor.com</a>
       </div>
     </footer>
@@ -727,7 +895,7 @@
 
       /* scrollspy: red dot on the link of the section in view */
       var spyLinks = Array.prototype.slice.call(document.querySelectorAll('#nav-links a'));
-      var spySecs = spyLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+      var spySecs = spyLinks.map(function(a){ var h = a.getAttribute('href'); return h.charAt(0) === '#' ? document.querySelector(h) : null; });
       function spy(){
         var y = (window.scrollY || 0) + 150;
         var idx = -1;
@@ -750,24 +918,6 @@
           if (nav.classList.contains('menu-open') && !nav.contains(e.target)) closeMenu();
         });
         window.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeMenu(); });
-      }
-
-      /* screenshots carousel arrows (works without GSAP) */
-      var shTrack = document.querySelector('.shots-track');
-      if (shTrack) {
-        var shSlides = Array.prototype.slice.call(shTrack.children);
-        var shCur = function(){
-          var e = shTrack.scrollLeft, best = 0, bd = Infinity;
-          shSlides.forEach(function(s, i){ var d = Math.abs((s.offsetLeft - shSlides[0].offsetLeft) - e); if (d < bd) { bd = d; best = i; } });
-          return best;
-        };
-        var shGo = function(i){
-          i = Math.max(0, Math.min(shSlides.length - 1, i));
-          shTrack.scrollTo({ left: shSlides[i].offsetLeft - shSlides[0].offsetLeft, behavior: 'smooth' });
-        };
-        var shPrev = document.querySelector('.car-btn.prev'), shNext = document.querySelector('.car-btn.next');
-        if (shPrev) shPrev.addEventListener('click', function(){ shGo(shCur() - 1); });
-        if (shNext) shNext.addEventListener('click', function(){ shGo(shCur() + 1); });
       }
 
       /* module explorer: master/detail tabs (works without GSAP; animated when available) */
@@ -804,7 +954,12 @@
         });
       }
 
-      if (!hasGsap || reduced) return; /* content is fully visible without motion */
+      if (!hasGsap || reduced) {
+        /* No animation: show the real numbers right away (they used to stay at 0). */
+        document.querySelectorAll('[data-count]').forEach(function(el){ el.textContent = parseInt(el.dataset.count, 10).toLocaleString('ro-RO'); });
+        document.querySelectorAll('.fstep').forEach(function(el){ el.classList.add('on'); });
+        return; /* content is fully visible without motion */
+      }
 
       gsap.registerPlugin(ScrollTrigger);
 
@@ -867,7 +1022,7 @@
 
       /* card spotlight: radial highlight follows the cursor (fine pointers only) */
       if (window.matchMedia('(pointer: fine)').matches) {
-        document.querySelectorAll('.prob-card, .modx-panel, .quote, .stat').forEach(function(card){
+        document.querySelectorAll('.prob-card, .quote, .stat').forEach(function(card){
           card.classList.add('spot');
           card.addEventListener('mousemove', function(e){
             var r = card.getBoundingClientRect();
@@ -891,21 +1046,144 @@
         });
       }
 
-      /* screenshot tilt toward cursor */
-      if (window.matchMedia('(pointer: fine)').matches) {
-        document.querySelectorAll('.shot .frame').forEach(function(fr){
-          var rx = gsap.quickTo(fr, 'rotationX', { duration: 0.5, ease: 'power3.out' });
-          var ry = gsap.quickTo(fr, 'rotationY', { duration: 0.5, ease: 'power3.out' });
-          fr.parentElement.addEventListener('mousemove', function(e){
-            var r = fr.getBoundingClientRect();
-            ry(((e.clientX - r.left) / r.width - 0.5) * 10);
-            rx(-((e.clientY - r.top) / r.height - 0.5) * 8);
-          });
-          fr.parentElement.addEventListener('mouseleave', function(){ rx(0); ry(0); });
-        });
-      }
     })();
   </script>
 
+
+  <script>
+    document.querySelectorAll('.bill-toggle button').forEach(function(b){
+      b.addEventListener('click', function(){
+        document.querySelectorAll('.bill-toggle button').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        var mode = b.getAttribute('data-mode');
+        document.querySelectorAll('.plan-price .v, .addon-price .v, [data-ex]').forEach(function(v){ v.textContent = v.getAttribute('data-' + mode); });
+      });
+    });
+  </script>
+
+  <!-- Lightbox: app screenshots open large on click / tap -->
+  <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Captură din aplicație">
+    <button type="button" class="lb-close" aria-label="Închide">&times;</button>
+    <button type="button" class="lb-nav lb-prev" aria-label="Captura anterioară">&#8592;</button>
+    <figure class="lb-fig"><img alt="" /><figcaption></figcaption></figure>
+    <button type="button" class="lb-nav lb-next" aria-label="Captura următoare">&#8594;</button>
+  </div>
+
+  <script>
+    (function(){
+      var lb = document.getElementById('lb'); if (!lb) return;
+      var frames = Array.prototype.slice.call(document.querySelectorAll('.shot .frame'));
+      var img = lb.querySelector('img'), cap = lb.querySelector('figcaption');
+      var idx = 0, lastFocus = null;
+      var fig = lb.querySelector('.lb-fig');
+      img.addEventListener('click', function(e){ e.stopPropagation(); fig.classList.toggle('zoomed'); });
+      function show(i){
+        fig.classList.remove('zoomed');
+        idx = (i + frames.length) % frames.length;
+        var src = frames[idx].querySelector('img');
+        img.src = (window.innerWidth >= 900 && src.getAttribute('data-full')) || src.currentSrc || src.src; img.alt = src.alt;
+        var fc = frames[idx].parentElement.querySelector('figcaption');
+        cap.innerHTML = fc ? fc.innerHTML : '';
+      }
+      function setBehind(on){ ['nav', 'main'].forEach(function(id){ var el = document.getElementById(id); if (el) { if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert'); } }); }
+      function open(i){ lastFocus = document.activeElement; show(i); lb.hidden = false; document.documentElement.style.overflow = 'hidden'; setBehind(true); lb.querySelector('.lb-close').focus(); }
+      function close(){ fig.classList.remove('zoomed'); lb.hidden = true; document.documentElement.style.overflow = ''; setBehind(false); if (lastFocus) lastFocus.focus(); }
+      frames.forEach(function(fr, i){
+        fr.setAttribute('tabindex', '0'); fr.setAttribute('role', 'button');
+        var t = fr.querySelector('img'); fr.setAttribute('aria-label', 'Mărește captura: ' + (t ? t.alt : ''));
+        fr.addEventListener('click', function(){ open(i); });
+        fr.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } });
+      });
+      lb.querySelector('.lb-close').addEventListener('click', close);
+      lb.querySelector('.lb-prev').addEventListener('click', function(e){ e.stopPropagation(); show(idx - 1); });
+      lb.querySelector('.lb-next').addEventListener('click', function(e){ e.stopPropagation(); show(idx + 1); });
+      lb.addEventListener('click', function(e){ if (e.target === lb || e.target.classList.contains('lb-fig')) close(); });
+      document.addEventListener('keydown', function(e){
+        if (lb.hidden) return;
+        if (e.key === 'Tab') {
+          var f = Array.prototype.slice.call(lb.querySelectorAll('button'));
+          var at = f.indexOf(document.activeElement);
+          e.preventDefault();
+          f[(at + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+          return;
+        }
+        if (e.key === 'Escape') close();
+        else if (e.key === 'ArrowRight') show(idx + 1);
+        else if (e.key === 'ArrowLeft') show(idx - 1);
+      });
+    })();
+
+    /* formularul de demonstrație: trimite direct pe e-mail prin FormSubmit */
+    (function(){
+      var form = document.getElementById('demoForm');
+      if (!form) return;
+      var err = document.getElementById('dfErr'), btn = document.getElementById('dfBtn'), ok = document.getElementById('dfOk');
+      var ENDPOINT = 'https://formsubmit.co/ajax/contact@approvisor.com';
+      var MAIL = 'contact@approvisor.com';
+
+      document.querySelectorAll('a[data-form]').forEach(function(a){
+        a.addEventListener('click', function(e){
+          e.preventDefault();
+          var target = ok.hidden ? form : ok;
+          var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          target.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'center' });
+          if (!ok.hidden || !window.matchMedia('(pointer: fine)').matches) return;
+          var done = false;
+          function focusFirst(){ if (done) return; done = true; window.removeEventListener('scrollend', focusFirst); form.elements['Nume'].focus({ preventScroll: true }); }
+          if (reduced) { setTimeout(focusFirst, 0); return; }
+          window.addEventListener('scrollend', focusFirst);
+          setTimeout(focusFirst, 1600);
+        });
+      });
+
+      function field(name){ return form.elements[name]; }
+      function mark(el, bad){ var box = el.closest ? el.closest('.df-f') : document.getElementById('dfLoc'); box.classList.toggle('bad', bad); if (el.setAttribute) el.setAttribute('aria-invalid', bad ? 'true' : 'false'); }
+      function check(){
+        var rules = [
+          ['Nume', function(v){ return v ? '' : 'Completați numele.'; }],
+          ['Companie', function(v){ return v ? '' : 'Completați numele companiei.'; }],
+          ['Telefon', function(v){ if (!v) return 'Completați telefonul.'; return v.replace(/\D/g, '').length >= 9 ? '' : 'Telefonul trebuie să aibă cel puțin 9 cifre.'; }],
+          ['E-mail', function(v){ return !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Verificați adresa de e-mail, de exemplu nume@firma.ro.'; }],
+          ['Locatii', function(v){ return v ? '' : 'Alegeți numărul de locații.'; }]
+        ];
+        var first = null, msg = '';
+        rules.forEach(function(r){
+          var el = field(r[0]), m = r[1]((el.value || '').trim());
+          mark(el, !!m);
+          if (m && !first) { first = el; msg = m; }
+        });
+        err.textContent = msg;
+        return first;
+      }
+      var tried = false;
+      form.addEventListener('input', function(){ if (tried) check(); });
+      form.addEventListener('change', function(){ if (tried) check(); });
+
+      function fail(){
+        err.innerHTML = 'Cererea nu a plecat. Încercați din nou sau scrieți-ne la <a href="mailto:' + MAIL + '" style="color:#fff;text-decoration:underline">' + MAIL + '</a>.';
+        btn.disabled = false; btn.textContent = 'Solicitați demonstrația';
+      }
+
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        tried = true;
+        var bad = check();
+        if (bad) { (bad.focus ? bad : bad[0]).focus(); return; }
+        if (field('_honey').value) return;
+        btn.disabled = true; btn.textContent = 'Se trimite…';
+        var data = {};
+        ['_subject', '_template', 'Nume', 'Companie', 'Telefon', 'E-mail', 'Locatii'].forEach(function(k){ data[k] = (field(k).value || '').trim(); });
+        data['Număr de locații'] = data.Locatii; delete data.Locatii;
+        data._replyto = data['E-mail'] || undefined;
+        fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+          .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return { ok: r.ok, j: j }; }); })
+          .then(function(res){
+            if (res.ok && String(res.j.success) === 'true') {
+              form.hidden = true; ok.hidden = false; ok.focus({ preventScroll: true });
+            } else fail();
+          })
+          .catch(fail);
+      });
+    })();
+  </script>
 </body>
 </html>
