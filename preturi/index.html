@@ -875,7 +875,7 @@
           <div class="sec-label" style="justify-content:center">Pașii următori</div>
           <h2>Vedeți aplicația<br>în 30 de minute</h2>
           <p>Vă arătăm aplicația pe ecranele reale și răspundem la întrebările voastre. După demonstrație primiți gratuit un raport cu cheltuielile din ultimele 3 luni, pe furnizori, locații și produse.</p>
-          <form class="demo-form" id="demoForm" action="https://formsubmit.co/contact@approvisor.com" method="POST" novalidate>
+          <form class="demo-form" id="demoForm" action="https://formsubmit.co/3b2bb2ba9446a0e40bc7f0b0c0e33a5d" method="POST" novalidate>
             <input type="hidden" name="_subject" value="Cerere demonstrație Approvisor">
             <input type="hidden" name="_template" value="table">
             <input type="text" name="_honey" class="df-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -940,7 +940,7 @@
       var form = document.getElementById('demoForm');
       if (!form) return;
       var err = document.getElementById('dfErr'), btn = document.getElementById('dfBtn'), ok = document.getElementById('dfOk');
-      var ENDPOINT = 'https://formsubmit.co/ajax/contact@approvisor.com';
+      var ENDPOINT = 'https://formsubmit.co/ajax/3b2bb2ba9446a0e40bc7f0b0c0e33a5d';
       var MAIL = 'contact@approvisor.com';
 
       document.querySelectorAll('a[data-form]').forEach(function(a){
@@ -981,8 +981,11 @@
       form.addEventListener('input', function(){ if (tried) check(); });
       form.addEventListener('change', function(){ if (tried) check(); });
 
-      function fail(){
-        err.innerHTML = 'Cererea nu a plecat. Încercați din nou sau scrieți-ne la <a href="mailto:' + MAIL + '" style="color:#fff;text-decoration:underline">' + MAIL + '</a>.';
+      function mailLink(){ return '<a href="mailto:' + MAIL + '" style="color:#fff;text-decoration:underline">' + MAIL + '</a>'; }
+      function fail(slow){
+        err.innerHTML = slow
+          ? 'Nu am primit confirmarea trimiterii. Ca să fim siguri, scrieți-ne și la ' + mailLink() + '.'
+          : 'Cererea nu a plecat. Încercați din nou sau scrieți-ne la ' + mailLink() + '.';
         btn.disabled = false; btn.textContent = 'Solicitați demonstrația';
       }
 
@@ -997,14 +1000,17 @@
         ['_subject', '_template', 'Nume', 'Companie', 'Telefon', 'E-mail', 'Locatii'].forEach(function(k){ data[k] = (field(k).value || '').trim(); });
         data['Număr de locații'] = data.Locatii; delete data.Locatii;
         data._replyto = data['E-mail'] || undefined;
-        fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+        var ctrl = window.AbortController ? new AbortController() : null, slow = false;
+        var timer = setTimeout(function(){ slow = true; if (ctrl) ctrl.abort(); else fail(true); }, 25000);
+        fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data), signal: ctrl ? ctrl.signal : undefined })
           .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return { ok: r.ok, j: j }; }); })
           .then(function(res){
+            clearTimeout(timer); if (slow && !ctrl) return;
             if (res.ok && String(res.j.success) === 'true') {
               form.hidden = true; ok.hidden = false; ok.focus({ preventScroll: true });
-            } else fail();
+            } else fail(false);
           })
-          .catch(fail);
+          .catch(function(){ clearTimeout(timer); fail(slow); });
       });
     })();
   </script>
