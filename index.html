@@ -815,7 +815,7 @@
             <div class="faq-a">Listele de prețuri negociate cu furnizorii și o persoană de contact din partea voastră. Restul facem noi: configurăm aplicația, importăm prețurile și instruim managerii. Facturile vin apoi direct din SPV, iar după primele 2 luni primiți un raport cu recomandări.</div>
           </details>
           <details>
-            <summary>Managerii se descurcă ușor?</summary>
+            <summary>Cât de greu este pentru manageri să treacă la Approvisor?</summary>
             <div class="faq-a">Comandă de pe telefon, din catalogul aprobat, cu prețurile tuturor furnizorilor una lângă alta. Fiecare furnizor primește pe e&#8209;mail doar comanda lui, iar managerul primește o copie. Instruirea o facem noi.</div>
           </details>
           <details>
@@ -839,7 +839,7 @@
             <div class="faq-a">Managerul de locație vede comenzile și costurile locației sale. Administratorul are acces la catalog, furnizori, prețuri, aprobări și rapoarte pentru toate locațiile.</div>
           </details>
           <details>
-            <summary>Ce se întâmplă dacă nu ne convine?</summary>
+            <summary>Putem renunța dacă aplicația nu ni se potrivește?</summary>
             <div class="faq-a">Abonamentul nu are perioadă minimă: vă opriți oricând, fără alte costuri, iar datele rămân la voi, cu export în Excel. Puteți începe cu câteva locații și extinde apoi.</div>
           </details>
         </div>
@@ -1138,9 +1138,16 @@
       document.querySelectorAll('a[data-form]').forEach(function(a){
         a.addEventListener('click', function(e){
           e.preventDefault();
-          var target = ok.hidden ? form : ok;
           var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          target.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'center' });
+          var navEl = document.getElementById('nav');
+          var navH = navEl ? navEl.offsetHeight - (navEl.classList.contains('scrolled') ? 0 : 10) : 0;
+          function top(el){ var y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; }
+          var head = form.closest('.cta-card').querySelector('h2');
+          var box = ok.hidden ? form : ok;
+          var end = top(box) + box.offsetHeight;
+          var y = top(head) - navH - 16;
+          if (end - y > window.innerHeight - 12) y = top(box) - navH - 12;
+          window.scrollTo({ top: Math.max(0, y), behavior: reduced ? 'instant' : 'smooth' });
           if (!ok.hidden || !window.matchMedia('(pointer: fine)').matches) return;
           var done = false;
           function focusFirst(){ if (done) return; done = true; window.removeEventListener('scrollend', focusFirst); form.elements['Nume'].focus({ preventScroll: true }); }

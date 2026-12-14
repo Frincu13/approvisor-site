@@ -952,9 +952,16 @@
       document.querySelectorAll('a[data-form]').forEach(function(a){
         a.addEventListener('click', function(e){
           e.preventDefault();
-          var target = ok.hidden ? form : ok;
           var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          target.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'center' });
+          var navEl = document.getElementById('nav');
+          var navH = navEl ? navEl.offsetHeight - (navEl.classList.contains('scrolled') ? 0 : 10) : 0;
+          function top(el){ var y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; }
+          var head = form.closest('.cta-card').querySelector('h2');
+          var box = ok.hidden ? form : ok;
+          var end = top(box) + box.offsetHeight;
+          var y = top(head) - navH - 16;
+          if (end - y > window.innerHeight - 12) y = top(box) - navH - 12;
+          window.scrollTo({ top: Math.max(0, y), behavior: reduced ? 'instant' : 'smooth' });
           if (!ok.hidden || !window.matchMedia('(pointer: fine)').matches) return;
           var done = false;
           function focusFirst(){ if (done) return; done = true; window.removeEventListener('scrollend', focusFirst); form.elements['Nume'].focus({ preventScroll: true }); }
