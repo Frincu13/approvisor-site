@@ -875,10 +875,11 @@
           <div class="sec-label" style="justify-content:center">Pașii următori</div>
           <h2>Vedeți aplicația<br>în 30 de minute</h2>
           <p>Vă arătăm aplicația pe ecranele reale și răspundem la întrebările voastre. După demonstrație primiți gratuit un raport cu cheltuielile din ultimele 3 luni, pe furnizori, locații și produse.</p>
-          <form class="demo-form" id="demoForm" action="https://formsubmit.co/contact@approvisor.com" method="POST" novalidate>
-            <input type="hidden" name="_subject" value="Cerere demonstrație Approvisor">
-            <input type="hidden" name="_template" value="table">
-            <input type="text" name="_honey" class="df-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <form class="demo-form" id="demoForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+            <input type="hidden" name="access_key" value="5593430f-ab9f-49e3-8008-74773afd044f">
+            <input type="hidden" name="subject" value="Cerere demonstrație Approvisor">
+            <input type="hidden" name="from_name" value="Site Approvisor">
+            <input type="text" name="botcheck" class="df-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="df-grid">
               <label class="df-f"><span>Nume</span><input name="Nume" autocomplete="name" required></label>
               <label class="df-f"><span>Companie</span><input name="Companie" autocomplete="organization" required></label>
@@ -935,12 +936,12 @@
       });
     })();
 
-    /* formularul de demonstrație: trimite direct pe e-mail prin FormSubmit */
+    /* formularul de demonstrație: trimite direct pe e-mail prin Web3Forms */
     (function(){
       var form = document.getElementById('demoForm');
       if (!form) return;
       var err = document.getElementById('dfErr'), btn = document.getElementById('dfBtn'), ok = document.getElementById('dfOk');
-      var ENDPOINT = 'https://formsubmit.co/ajax/contact@approvisor.com';
+      var ENDPOINT = 'https://api.web3forms.com/submit';
       var MAIL = 'contact@approvisor.com';
 
       document.querySelectorAll('a[data-form]').forEach(function(a){
@@ -994,19 +995,19 @@
         tried = true;
         var bad = check();
         if (bad) { (bad.focus ? bad : bad[0]).focus(); return; }
-        if (field('_honey').value) return;
+        if (field('botcheck').value) return;
         btn.disabled = true; btn.textContent = 'Se trimite…';
         var data = {};
-        ['_subject', '_template', 'Nume', 'Companie', 'Telefon', 'E-mail', 'Locatii'].forEach(function(k){ data[k] = (field(k).value || '').trim(); });
+        ['access_key', 'subject', 'from_name', 'Nume', 'Companie', 'Telefon', 'E-mail', 'Locatii'].forEach(function(k){ data[k] = (field(k).value || '').trim(); });
         data['Număr de locații'] = data.Locatii; delete data.Locatii;
-        data._replyto = data['E-mail'] || undefined;
+        if (data['E-mail']) data.replyto = data['E-mail']; else delete data['E-mail'];
         var ctrl = window.AbortController ? new AbortController() : null, slow = false;
         var timer = setTimeout(function(){ slow = true; if (ctrl) ctrl.abort(); else fail(true); }, 25000);
         fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data), signal: ctrl ? ctrl.signal : undefined })
           .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return { ok: r.ok, j: j }; }); })
           .then(function(res){
             clearTimeout(timer); if (slow && !ctrl) return;
-            if (res.ok && String(res.j.success) === 'true') {
+            if (res.ok && res.j.success === true) {
               form.hidden = true; ok.hidden = false; ok.focus({ preventScroll: true });
             } else fail(false);
           })
