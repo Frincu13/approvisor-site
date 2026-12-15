@@ -1,0 +1,20 @@
+# Approvisor
+
+> Aplicație web pentru lanțuri HoReCa din România: comenzi către furnizori, verificarea facturilor față de prețurile negociate, stoc, food cost și cheltuieli pe locații.
+
+- Pentru lanțuri HoReCa cu mai multe locații; merge și pentru o singură locație.
+- Managerii comandă de pe telefon dintr-un catalog comun și compară ofertele furnizorilor. Fiecare furnizor primește pe e-mail doar comanda lui.
+- Facturile vin din SPV (e-Factura) și sunt comparate cu prețul negociat valabil în ziua facturii.
+- Modulul de gestiune (opțional): stoc din facturi, rețete, food cost, inventar.
+- Folosit zilnic într-un lanț HoReCa cu 10 locații.
+- Prețuri: de la 45 € pe locație pe lună, fără TVA, plus implementare. Detalii: https://approvisor.com/preturi/
+- Nu este POS și nu emite bonuri.
+
+## Pagini
+
+- [Prezentare](https://approvisor.com/): cum funcționează, funcții, întrebări frecvente, cerere de demonstrație
+- [Prețuri](https://approvisor.com/preturi/): pachete, modulul de gestiune, implementare
+
+## Contact
+
+contact@approvisor.com
